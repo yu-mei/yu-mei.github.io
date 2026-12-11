@@ -19,6 +19,12 @@ description: Talks, Awards, and Outreach.
 # ---------------------------------------------------------------------------
 gallery_items:
   - images:
+      - assets/img/Gallery/MECC2026-gold.jpg
+    label: MECC 2026
+    caption: Best Student Paper Award for our work on compliant worm robots (second author).
+    date: October 2026 - Phoenix, Arizona, USA
+
+  - images:
       - assets/img/Gallery/AIM2026_1.jpg
     label: IEEE AIM 2026
     caption: Oral presentation at IEEE AIM 2026 (presented by advisor).
@@ -26,28 +32,28 @@ gallery_items:
 
   - images:
       - assets/img/Gallery/ACC2026_1.jpg
-      - assets/img/Gallery/ACC2026_2.jpg
+      - assets/img/Gallery/ACC2026_2-gold.jpg
     label: ACC 2026
     caption: Received the 2025 Best Journal Paper Award at ACC 2026.
     date: May 2026 - New Orleans, LA, USA
 
   - images:
       - assets/img/Gallery/MECC2025_1.jpg
-      - assets/img/Gallery/MECC2025_2.jpg
+      - assets/img/Gallery/MECC2025_2-gold.jpg
     label: MECC 2025
-    caption: Received the Best Student Paper Finalist at MECC 2025.
+    caption: Best Student Paper finalist at MECC 2025.
     date: October 2025 - Pittsburgh, PA, USA
 
   - images:
       - assets/img/Gallery/RisingStar2025_1.jpg
-      - assets/img/Gallery/RisingStar2025_2.jpg
+      - assets/img/Gallery/RisingStar2025_2-gold.jpg
     label: ASME DSCD Rising Star
     caption: Recognized as 2025 ASME DSCD Rising Star.
     date: October 2025 - Pittsburgh, PA, USA
 
   - images:
       - assets/img/Gallery/AIM2024_1.jpg
-      - assets/img/Gallery/AIM2024_2.jpg
+      - assets/img/Gallery/AIM2024_2-gold.jpg
       - assets/img/Gallery/AIM2024_3.jpg
     label: IEEE AIM 2024
     caption: Received the Best Student Paper Award at IEEE AIM 2024.

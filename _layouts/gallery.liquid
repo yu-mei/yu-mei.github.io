@@ -60,43 +60,18 @@ layout: default
     position: absolute;
     inset: 0;
     display: block;
-    z-index: 0;
+    opacity: 0;
     visibility: hidden;
-    transform: translateX(100%);
-    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    transition: opacity 0.55s ease-in-out, visibility 0s linear 0.55s;
   }
 
   .gallery-slide.is-active {
     z-index: 1;
+    opacity: 1;
     visibility: visible;
-    transform: translateX(0);
-  }
-
-  .gallery-slide.is-entering-left,
-  .gallery-slide.is-entering-right,
-  .gallery-slide.is-exiting-left,
-  .gallery-slide.is-exiting-right {
-    visibility: visible;
-  }
-
-  .gallery-slide.is-entering-left {
-    z-index: 2;
-    transform: translateX(-100%);
-    transition: none;
-  }
-
-  .gallery-slide.is-entering-right {
-    z-index: 2;
-    transform: translateX(100%);
-    transition: none;
-  }
-
-  .gallery-slide.is-exiting-left {
-    transform: translateX(-100%);
-  }
-
-  .gallery-slide.is-exiting-right {
-    transform: translateX(100%);
+    pointer-events: auto;
+    transition-delay: 0s;
   }
 
   .gallery-slide img {
@@ -105,6 +80,13 @@ layout: default
     object-fit: cover;
     display: block;
     transition: transform 0.35s ease;
+  }
+
+  .gallery-slide img.gallery-certificate {
+    box-sizing: border-box;
+    object-fit: contain;
+    padding: 0.35rem;
+    background-color: var(--global-card-bg-color);
   }
 
   .gallery-thumb:hover .gallery-slide.is-active img:not([data-zoomable]) {
@@ -161,6 +143,15 @@ layout: default
 
   .gallery-carousel-control.next {
     right: 0.55rem;
+  }
+
+  .gallery-carousel-control.playback {
+    top: auto;
+    right: 0.55rem;
+    bottom: 0.5rem;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    transform: none;
   }
 
   .gallery-carousel-control i {
@@ -268,7 +259,13 @@ layout: default
             >
               {% if item.images and item.images.size > 0 %}
                 {% for image in item.images %}
-                  {% capture image_alt %}Photo {{ forloop.index }} of {{ forloop.length }}: {{ item.caption | default: item.label | strip_html }}{% endcapture %}
+                  {% if image contains '-gold.jpg' %}
+                    {% assign certificate = true %}
+                    {% capture image_alt %}Award certificate: {{ item.caption | default: item.label | strip_html }}{% endcapture %}
+                  {% else %}
+                    {% assign certificate = false %}
+                    {% capture image_alt %}Photo {{ forloop.index }} of {{ forloop.length }}: {{ item.caption | default: item.label | strip_html }}{% endcapture %}
+                  {% endif %}
                   {% if item.link %}
                     <a
                       class="gallery-slide{% if forloop.first %} is-active{% endif %}"
@@ -286,10 +283,11 @@ layout: default
                     >
                   {% endif %}
                     <img
-                      class="gallery-zoom-image"
+                      class="gallery-zoom-image{% if certificate %} gallery-certificate{% endif %}"
                       src="{{ image | relative_url }}"
                       alt="{{ image_alt | strip }}"
                       loading="lazy"
+                      {% if certificate %}data-zoom-src="{{ image | replace: '-gold.jpg', '-scan.jpg' | relative_url }}"{% endif %}
                       {% unless item.link %}data-zoomable{% endunless %}
                     >
                   {% if item.link %}</a>{% else %}</div>{% endif %}
@@ -317,7 +315,10 @@ layout: default
                 <button class="gallery-carousel-control next" type="button" data-gallery-next aria-label="Next photo">
                   <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
                 </button>
-                <span class="sr-only" aria-live="polite" data-gallery-status>Photo 1 of {{ image_count }}</span>
+                <button class="gallery-carousel-control playback" type="button" data-gallery-playback aria-label="Pause photo rotation">
+                  <i class="fa-solid fa-pause" aria-hidden="true"></i>
+                </button>
+                <span class="sr-only" aria-live="off" data-gallery-status>Photo 1 of {{ image_count }}</span>
               {% endif %}
             </div>
           {% endif %}
@@ -341,7 +342,8 @@ layout: default
 
 <script>
   document.addEventListener('DOMContentLoaded', () => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const slideHold = 7000;
 
     if (typeof mediumZoom === 'function') {
       document.querySelectorAll('.gallery-slide img[data-zoomable]').forEach((image) => {
@@ -357,17 +359,19 @@ layout: default
       });
     }
 
-    document.querySelectorAll('[data-gallery-carousel]').forEach((carousel) => {
+    document.querySelectorAll('[data-gallery-carousel]').forEach((carousel, carouselIndex) => {
       const slides = Array.from(carousel.querySelectorAll('[data-gallery-slide]'));
       const previous = carousel.querySelector('[data-gallery-previous]');
       const next = carousel.querySelector('[data-gallery-next]');
+      const playback = carousel.querySelector('[data-gallery-playback]');
+      const playbackIcon = playback.querySelector('i');
       const status = carousel.querySelector('[data-gallery-status]');
+      const hold = slideHold + (carouselIndex % 3) * 350;
       let currentIndex = 0;
-      let autoplayTimer;
+      let timer;
+      let isVisible = !('IntersectionObserver' in window);
       let isZoomed = false;
-
-      let isAnimating = false;
-      let animationTimer;
+      let isPaused = motionPreference.matches;
 
       const updateAccessibility = () => {
         slides.forEach((slide, index) => {
@@ -377,88 +381,80 @@ layout: default
           const zoomImage = slide.querySelector('img[role="button"]');
           if (zoomImage) zoomImage.tabIndex = isActive ? 0 : -1;
         });
-        status.textContent = `Photo ${currentIndex + 1} of ${slides.length}`;
+        status.textContent = 'Photo ' + (currentIndex + 1) + ' of ' + slides.length;
       };
 
-      const showSlide = (newIndex, direction = 1) => {
-        const targetIndex = (newIndex + slides.length) % slides.length;
-        if (targetIndex === currentIndex || isAnimating || isZoomed) return;
-
-        const outgoingSlide = slides[currentIndex];
-        const incomingSlide = slides[targetIndex];
-        const enteringClass = direction > 0 ? 'is-entering-right' : 'is-entering-left';
-        const exitingClass = direction > 0 ? 'is-exiting-left' : 'is-exiting-right';
-
-        isAnimating = true;
-        incomingSlide.classList.add(enteringClass);
-        incomingSlide.getBoundingClientRect();
-
-        outgoingSlide.classList.remove('is-active');
-        outgoingSlide.classList.add(exitingClass);
-        incomingSlide.classList.remove(enteringClass);
-        incomingSlide.classList.add('is-active');
-        currentIndex = targetIndex;
+      const showSlide = (step, announce) => {
+        if (isZoomed) return;
+        slides[currentIndex].classList.remove('is-active');
+        currentIndex = (currentIndex + step + slides.length) % slides.length;
+        slides[currentIndex].classList.add('is-active');
+        status.setAttribute('aria-live', announce ? 'polite' : 'off');
         updateAccessibility();
-
-        window.clearTimeout(animationTimer);
-        animationTimer = window.setTimeout(
-          () => {
-            outgoingSlide.classList.remove(exitingClass);
-            isAnimating = false;
-          },
-          reduceMotion ? 0 : 500
-        );
       };
 
-      const stopAutoplay = () => {
-        window.clearInterval(autoplayTimer);
-        autoplayTimer = undefined;
+      const scheduleAutoplay = () => {
+        window.clearTimeout(timer);
+        if (isPaused || !isVisible || isZoomed || document.hidden || carousel.contains(document.activeElement)) return;
+        timer = window.setTimeout(() => {
+          showSlide(1, false);
+          scheduleAutoplay();
+        }, hold);
       };
 
-      const startAutoplay = () => {
-        if (reduceMotion || autoplayTimer || isZoomed) return;
-        autoplayTimer = window.setInterval(() => showSlide(currentIndex + 1, 1), 1800);
+      const updatePlayback = () => {
+        playback.setAttribute('aria-label', isPaused ? 'Resume photo rotation' : 'Pause photo rotation');
+        playbackIcon.classList.toggle('fa-play', isPaused);
+        playbackIcon.classList.toggle('fa-pause', !isPaused);
+        scheduleAutoplay();
       };
 
-      const changeSlide = (step) => {
-        showSlide(currentIndex + step, step);
-        if (autoplayTimer) {
-          stopAutoplay();
-          startAutoplay();
-        }
+      const navigate = (step) => {
+        showSlide(step, true);
+        scheduleAutoplay();
       };
 
-      previous.addEventListener('click', () => changeSlide(-1));
-      next.addEventListener('click', () => changeSlide(1));
+      previous.addEventListener('click', () => navigate(-1));
+      next.addEventListener('click', () => navigate(1));
+      playback.addEventListener('click', () => {
+        isPaused = !isPaused;
+        updatePlayback();
+      });
       carousel.querySelectorAll('img[data-zoomable]').forEach((image) => {
         image.addEventListener('medium-zoom:open', () => {
           isZoomed = true;
-          stopAutoplay();
+          scheduleAutoplay();
         });
         image.addEventListener('medium-zoom:closed', () => {
           isZoomed = false;
-          if (carousel.matches(':hover')) startAutoplay();
+          scheduleAutoplay();
         });
       });
-      // Do not zoom a photo while its slide is moving into position.
-      carousel.addEventListener('click', (event) => {
-        if (isAnimating && event.target.matches('img[data-zoomable]')) {
-          event.stopPropagation();
-        }
-      });
-      carousel.addEventListener('mouseenter', startAutoplay);
-      carousel.addEventListener('mouseleave', stopAutoplay);
+      carousel.addEventListener('focusin', scheduleAutoplay);
+      carousel.addEventListener('focusout', () => window.requestAnimationFrame(scheduleAutoplay));
       carousel.addEventListener('keydown', (event) => {
-        if (event.key === 'ArrowLeft') {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
           event.preventDefault();
-          changeSlide(-1);
-        } else if (event.key === 'ArrowRight') {
-          event.preventDefault();
-          changeSlide(1);
+          navigate(event.key === 'ArrowLeft' ? -1 : 1);
         }
       });
+      document.addEventListener('visibilitychange', scheduleAutoplay);
+      motionPreference.addEventListener('change', (event) => {
+        if (event.matches) {
+          isPaused = true;
+          updatePlayback();
+        }
+      });
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(([entry]) => {
+          isVisible = entry.isIntersecting;
+          scheduleAutoplay();
+        }, { threshold: 0.25 });
+        observer.observe(carousel);
+      }
 
       updateAccessibility();
+      updatePlayback();
     });
   });
 </script>

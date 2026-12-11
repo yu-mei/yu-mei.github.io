@@ -21,8 +21,8 @@ gallery_items:
   - images:
       - assets/img/Gallery/MECC2026-gold.jpg
     label: MECC 2026
-    caption: Best Student Paper Award for our work on compliant worm robots (coauthor).
-    date: October 2026 - Phoenix, Arizona, USA
+    caption: Received the Best Student Paper Award at MECC 2026 (as coauthor).
+    date: October 2026 - Phoenix, AZ, USA
 
   - images:
       - assets/img/Gallery/AIM2026_1.jpg

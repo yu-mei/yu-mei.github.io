@@ -60,18 +60,49 @@ layout: default
     position: absolute;
     inset: 0;
     display: block;
-    opacity: 0;
+    z-index: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.55s ease-in-out, visibility 0s linear 0.55s;
+    transform: translateX(100%);
+    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .gallery-slide.is-active {
     z-index: 1;
-    opacity: 1;
     visibility: visible;
+    transform: translateX(0);
     pointer-events: auto;
-    transition-delay: 0s;
+  }
+
+  .gallery-slide.is-entering-left,
+  .gallery-slide.is-entering-right,
+  .gallery-slide.is-exiting-left,
+  .gallery-slide.is-exiting-right {
+    visibility: visible;
+  }
+
+  .gallery-slide.is-entering-left {
+    z-index: 2;
+    transform: translateX(-100%);
+    transition: none;
+  }
+
+  .gallery-slide.is-entering-right {
+    z-index: 2;
+    transform: translateX(100%);
+    transition: none;
+  }
+
+  .gallery-slide.is-exiting-left {
+    transform: translateX(-100%);
+  }
+
+  .gallery-slide.is-exiting-right {
+    transform: translateX(100%);
+  }
+
+  .gallery-carousel.is-sliding .gallery-slide {
+    pointer-events: none;
   }
 
   .gallery-slide img {
@@ -287,7 +318,6 @@ layout: default
                       src="{{ image | relative_url }}"
                       alt="{{ image_alt | strip }}"
                       loading="lazy"
-                      {% if certificate %}data-zoom-src="{{ image | replace: '-gold.jpg', '-scan.jpg' | relative_url }}"{% endif %}
                       {% unless item.link %}data-zoomable{% endunless %}
                     >
                   {% if item.link %}</a>{% else %}</div>{% endif %}
@@ -369,6 +399,7 @@ layout: default
       const hold = slideHold + (carouselIndex % 3) * 350;
       let currentIndex = 0;
       let timer;
+      let isSliding = false;
       let isVisible = !('IntersectionObserver' in window);
       let isZoomed = false;
       let isPaused = motionPreference.matches;
@@ -385,10 +416,29 @@ layout: default
       };
 
       const showSlide = (step, announce) => {
-        if (isZoomed) return;
-        slides[currentIndex].classList.remove('is-active');
+        if (isZoomed || isSliding) return;
+        const outgoing = slides[currentIndex];
         currentIndex = (currentIndex + step + slides.length) % slides.length;
-        slides[currentIndex].classList.add('is-active');
+        const incoming = slides[currentIndex];
+
+        if (!motionPreference.matches) {
+          const enter = step > 0 ? 'is-entering-right' : 'is-entering-left';
+          const exit = step > 0 ? 'is-exiting-left' : 'is-exiting-right';
+          isSliding = true;
+          carousel.classList.add('is-sliding');
+          incoming.classList.add(enter);
+          incoming.getBoundingClientRect();
+          outgoing.classList.add(exit);
+          incoming.classList.remove(enter);
+          window.setTimeout(() => {
+            outgoing.classList.remove(exit);
+            carousel.classList.remove('is-sliding');
+            isSliding = false;
+          }, 500);
+        }
+
+        outgoing.classList.remove('is-active');
+        incoming.classList.add('is-active');
         status.setAttribute('aria-live', announce ? 'polite' : 'off');
         updateAccessibility();
       };

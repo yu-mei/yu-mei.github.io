@@ -373,7 +373,7 @@ layout: default
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const slideHold = 7000;
+    const slideHold = 5000;
 
     if (typeof mediumZoom === 'function') {
       document.querySelectorAll('.gallery-slide img[data-zoomable]').forEach((image) => {
@@ -389,14 +389,13 @@ layout: default
       });
     }
 
-    document.querySelectorAll('[data-gallery-carousel]').forEach((carousel, carouselIndex) => {
+    document.querySelectorAll('[data-gallery-carousel]').forEach((carousel) => {
       const slides = Array.from(carousel.querySelectorAll('[data-gallery-slide]'));
       const previous = carousel.querySelector('[data-gallery-previous]');
       const next = carousel.querySelector('[data-gallery-next]');
       const playback = carousel.querySelector('[data-gallery-playback]');
       const playbackIcon = playback.querySelector('i');
       const status = carousel.querySelector('[data-gallery-status]');
-      const hold = slideHold + (carouselIndex % 3) * 350;
       let currentIndex = 0;
       let timer;
       let isSliding = false;
@@ -449,7 +448,7 @@ layout: default
         timer = window.setTimeout(() => {
           showSlide(1, false);
           scheduleAutoplay();
-        }, hold);
+        }, slideHold);
       };
 
       const updatePlayback = () => {

@@ -254,19 +254,22 @@ layout: default
         .selected-divider { flex-grow: 1; height: 1px; background-color: #ccc; }
 
         .sponsors-row {
-          display: flex;
+          display: grid;
+          grid-auto-flow: column;
+          grid-auto-columns: minmax(0, 1fr);
           align-items: center;
-          justify-content: center; /* group logos toward the center */
-          flex-wrap: wrap;
-          gap: 48px; /* spacing between logos */
-          margin: 18px 0 8px;
+          gap: clamp(8px, 2.2vw, 24px);
+          max-width: 840px;
+          margin: 18px auto 8px;
         }
-        .sponsors-row a { display: inline-flex; align-items: center; justify-content: center; }
+        .sponsors-row a { display: flex; min-width: 0; align-items: center; justify-content: center; }
         .sponsors-row img {
-          max-height: 130px; /* normalized base fit; `size` visually zooms after this */
-          max-width: 250px;
+          display: block;
           width: auto;
           height: auto;
+          max-width: 100%;
+          max-height: clamp(44px, 10vw, 110px);
+          margin-inline: auto;
           object-fit: contain;
           transform: scale(var(--sponsor-scale, 1));
           transform-origin: center;

@@ -60,45 +60,18 @@ layout: default
     position: absolute;
     inset: 0;
     display: block;
-    z-index: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: translateX(100%);
-    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .gallery-slide.is-active,
+  .gallery-slide.is-leaving {
+    visibility: visible;
   }
 
   .gallery-slide.is-active {
     z-index: 1;
-    visibility: visible;
-    transform: translateX(0);
     pointer-events: auto;
-  }
-
-  .gallery-slide.is-entering-left,
-  .gallery-slide.is-entering-right,
-  .gallery-slide.is-exiting-left,
-  .gallery-slide.is-exiting-right {
-    visibility: visible;
-  }
-
-  .gallery-slide.is-entering-left {
-    z-index: 2;
-    transform: translateX(-100%);
-    transition: none;
-  }
-
-  .gallery-slide.is-entering-right {
-    z-index: 2;
-    transform: translateX(100%);
-    transition: none;
-  }
-
-  .gallery-slide.is-exiting-left {
-    transform: translateX(-100%);
-  }
-
-  .gallery-slide.is-exiting-right {
-    transform: translateX(100%);
   }
 
   .gallery-carousel.is-sliding .gallery-slide {
@@ -238,7 +211,6 @@ layout: default
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .gallery-slide,
     .gallery-slide img,
     .gallery-carousel-control {
       transition: none;
@@ -374,6 +346,11 @@ layout: default
   document.addEventListener('DOMContentLoaded', () => {
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const slideHold = 5000;
+    const slideMotion = {
+      duration: 640,
+      easing: 'cubic-bezier(0.45, 0, 0.25, 1)',
+      fill: 'both',
+    };
 
     if (typeof mediumZoom === 'function') {
       document.querySelectorAll('.gallery-slide img[data-zoomable]').forEach((image) => {
@@ -420,20 +397,25 @@ layout: default
         currentIndex = (currentIndex + step + slides.length) % slides.length;
         const incoming = slides[currentIndex];
 
-        if (!motionPreference.matches) {
-          const enter = step > 0 ? 'is-entering-right' : 'is-entering-left';
-          const exit = step > 0 ? 'is-exiting-left' : 'is-exiting-right';
+        if (!motionPreference.matches && typeof incoming.animate === 'function') {
+          const offset = step * 100;
           isSliding = true;
           carousel.classList.add('is-sliding');
-          incoming.classList.add(enter);
-          incoming.getBoundingClientRect();
-          outgoing.classList.add(exit);
-          incoming.classList.remove(enter);
-          window.setTimeout(() => {
-            outgoing.classList.remove(exit);
+          outgoing.classList.add('is-leaving');
+
+          const animations = [
+            outgoing.animate({ transform: ['translateX(0%)', 'translateX(' + -offset + '%)'] }, slideMotion),
+            incoming.animate({ transform: ['translateX(' + offset + '%)', 'translateX(0%)'] }, slideMotion),
+          ];
+          const startTime = document.timeline.currentTime;
+          animations.forEach((animation) => { animation.startTime = startTime; });
+
+          Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
+            outgoing.classList.remove('is-leaving');
+            animations.forEach((animation) => animation.cancel());
             carousel.classList.remove('is-sliding');
             isSliding = false;
-          }, 500);
+          });
         }
 
         outgoing.classList.remove('is-active');

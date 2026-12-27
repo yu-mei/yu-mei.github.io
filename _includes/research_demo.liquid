@@ -1,0 +1,13 @@
+{% assign path = include.file | prepend: '/assets/img/research/' %}
+<div class="research-demo">
+  <video
+    muted loop playsinline controls preload="none"
+    poster="{{ path | append: '.jpg' | relative_url }}"
+    aria-label="{{ include.alt }}{% if include.speed %} ({{ include.speed }} speed){% endif %}"
+    src="{{ path | append: '.mp4' | relative_url }}"
+  ></video>
+  {% if include.speed %}<span class="demo-speed">{{ include.speed }}</span>{% endif %}
+  <button hidden type="button" aria-label="Play video">
+    <i aria-hidden="true" class="fa-solid fa-play"></i>
+  </button>
+</div>

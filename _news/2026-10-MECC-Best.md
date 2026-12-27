@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-:trophy: [Our paper](https://arxiv.org/abs/2604.12031) (coauthor) on Dynamic Modeling and Robust Gait Optimization of a Compliant Worm Robot won the <a class="award-link" href="https://mecc2026.a2c2.org/best-student-paper-nomination/">Best Student Paper Award</a> at MECC 2026.
+:trophy: A [paper I coauthored](https://arxiv.org/abs/2604.12031) on optimizing the gait of a worm-inspired robot won the <a class="award-link" href="https://mecc2026.a2c2.org/best-student-paper-nomination/">Student Best Paper Award</a> at MECC 2026.

@@ -1,100 +1,38 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
-
-  <article>
+<div class="post home">
+  <header class="home-intro">
+    <h1>{{ site.first_name }}{% if site.middle_name %} {{ site.middle_name }}{% endif %} {{ site.last_name }}</h1>
     {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% capture profile_image_alt %}{{ site.first_name }} {{ site.last_name }}{% endcapture %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=profile_image_alt
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-      </div>
-    {% endif %}
-
-    <div class="clearfix">
-      {{ content }}
-
-    <!-- Research interests (kept INSIDE .clearfix so it sits right under the text, not below the photo) -->
-    {% if page.research_tags and page.research_tags.size > 0 %}
-      <style>
-        .research-interests {
-          clear: none; /* sit right under the text; set to `both` to drop below the photo */
-          margin: 12px 0 8px;
-        }
-        .research-interests-title {
-          text-transform: uppercase;
-          letter-spacing: 0.06em;
-          font-weight: 600;
-          font-size: 0.78rem;
-          color: var(--global-text-color-light);
-          margin-bottom: 6px;
-        }
-        .research-tags {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 6px;
-          max-width: 620px; /* keep pills under the text column; wraps onto ~two lines */
-        }
-        .research-tag {
-          display: inline-block;
-          padding: 4px 10px;
-          border-radius: 999px;
-          font-size: 0.85rem;
-          font-weight: 400; /* pill text weight */
-          line-height: 1.4;
-          color: var(--global-theme-color);
-          border: 1px solid var(--global-divider-color); /* fallback for older browsers */
-          border: 1px solid color-mix(in srgb, var(--global-theme-color) 22%, transparent);
-          background-color: rgba(0, 0, 0, 0.03); /* fallback for older browsers */
-          background-color: color-mix(in srgb, var(--global-theme-color) 9%, transparent);
-          transition: background-color 0.2s ease, border-color 0.2s ease;
-        }
-        .research-tag:hover {
-          background-color: color-mix(in srgb, var(--global-theme-color) 18%, transparent);
-          border-color: color-mix(in srgb, var(--global-theme-color) 38%, transparent);
-        }
-      </style>
-
-      <div class="research-interests">
-        <div class="research-interests-title">Research Interests</div>
-        <div class="research-tags">
-          {% for tag in page.research_tags %}
-            <span class="research-tag">{{ tag }}</span>
-          {% endfor %}
+      <div class="home-profile">
+        {% assign profile_path = page.profile.image | prepend: 'assets/img/' %}
+        {% capture profile_alt %}{{ site.first_name }} {{ site.last_name }}{% endcapture %}
+        {%
+          include figure.liquid
+          path=profile_path
+          alt=profile_alt
+          sizes="(max-width: 680px) 116px, 254px"
+          loading="eager"
+          cache_bust=true
+        %}
+        <div class="home-contact">
+          {% if page.profile.graduation %}<strong>{{ page.profile.graduation }}</strong>{% endif %}
+          <p>{{ page.profile.affiliation }}<br>{{ page.profile.location }}</p>
+          {% assign email = site.data.socials.email | encode_email %}
+          <a href="mailto:{{ email }}">{{ site.data.socials.email | replace: '@', ' (at) ' | replace: '.', ' (dot) ' }}</a>
+          <div class="home-links">
+            <a href="{{ site.data.socials.cv_pdf | relative_url }}">CV</a>
+            <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Scholar</a>
+            {% if page.selected_honors %}<a href="#honors">Honors</a>{% endif %}
+          </div>
         </div>
       </div>
     {% endif %}
-    </div>
-    <!-- end .clearfix -->
+    <div class="home-bio">{{ content }}</div>
+  </header>
 
+  <article>
     <!-- Announcement banner (red box; toggle with `announcement_banner.enabled` in about.md front matter) -->
     {% if page.announcement_banner.enabled and page.announcement_banner.text != blank %}
       {% assign banner_icon = page.announcement_banner.icon | default: '📢' %}
@@ -138,42 +76,33 @@ layout: default
       </blockquote>
     {% endif %}
 
-    <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <style>
-        .news-link {
-          text-decoration: none;
-          color: inherit;
-          font-size: 2.0em;
-          margin-right: 10px;
-        }
-        .news-link:hover {
-          text-decoration: underline;
-        }
-        .news-divider {
-          flex-grow: 1;
-          height: 1px;
-          background-color: #ccc;
-        }
-
-        .news table.table td,
-        .news table.table th {
-          padding-top: 0.5rem;
-          padding-bottom: 0.5rem;
-          line-height: 1.2;
-        }
-        .news td p { margin: 0; }
-      </style>
-
-      <!-- Fancy Divider with Clickable News -->
-      <div style="display: flex; align-items: center; margin: 20px 0 10px;">
-        <a href="{{ '/news/' | relative_url }}" class="news-link">News</a>
-        <div class="news-divider"></div>
-      </div>
-
-      {% include news.liquid limit=true %}
+    {% if page.research_directions %}
+      {% include research_directions.liquid %}
     {% endif %}
 
+    {% if page.selected_honors %}
+      <section aria-labelledby="honors">
+        <h2 id="honors" class="home-heading">Selected Honors</h2>
+        <ul class="home-honors">
+          {% for honor in page.selected_honors %}
+            <li>
+              <time datetime="{{ honor.year }}">{{ honor.year }}</time>
+              {% if honor.url %}
+                <a href="{{ honor.url }}">{{ honor.title }}</a>
+              {% else %}
+                <span>{{ honor.title }}</span>
+              {% endif %}
+              <span class="honor-organization">{{ honor.organization }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    {% if page.announcements and page.announcements.enabled %}
+      <h2 class="home-heading">News <a class="home-archive" href="{{ '/news/' | relative_url }}">All news &rarr;</a></h2>
+      {% include news.liquid limit=true %}
+    {% endif %}
 
     <!-- Latest posts -->
     {% if page.latest_posts and page.latest_posts.enabled %}
@@ -183,105 +112,24 @@ layout: default
       {% include latest_posts.liquid %}
     {% endif %}
 
-    <!-- Selected papers -->
     {% if page.selected_papers %}
-      <style>
-        .selected-link {
-          text-decoration: none;
-          color: inherit;
-          font-size: 2.0em;
-          font-weight: 400; /* match News/Publications link weight (base body weight is 300) */
-          margin-right: 10px;
-        }
-        .selected-link:hover {
-          text-decoration: underline;
-        }
-        .selected-divider {
-          flex-grow: 1;
-          height: 1px;
-          background-color: #ccc; /* or var(--global-divider-color) */
-        }
-      </style>
-
-      <!-- Fancy Divider with Clickable Selected Publications -->
-      <div style="display: flex; align-items: center; margin: 30px 0 10px;">
-        <a href="{{ '/publications/' | relative_url }}" class="selected-link">Selected Publications</a>
-        <div class="selected-divider"></div>
-      </div>
-
+      <h2 id="selected-publications" class="home-heading">
+        Selected Publications <a class="home-archive" href="{{ '/publications/' | relative_url }}">All papers &rarr;</a>
+      </h2>
       <div class="home-highlights">
         {% include selected_papers.liquid %}
       </div>
     {% endif %}
 
-    <!-- Selected projects -->
     {% if page.selected_projects %}
-      <style>
-        .selected-link {
-          text-decoration: none;
-          color: inherit;
-          font-size: 2.0em;
-          font-weight: 400; /* match News/Publications link weight (base body weight is 300) */
-          margin-right: 10px;
-        }
-        .selected-link:hover {
-          text-decoration: underline;
-        }
-        .selected-divider {
-          flex-grow: 1;
-          height: 1px;
-          background-color: #ccc; /* or var(--global-divider-color) */
-        }
-      </style>
-
-      <!-- Fancy Divider with Clickable Selected Projects -->
-      <div style="display: flex; align-items: center; margin: 30px 0 10px;">
-        <a href="{{ '/projects/' | relative_url }}" class="selected-link">Selected Technical Projects</a>
-        <div class="selected-divider"></div>
-      </div>
-
+      <h2 class="home-heading"><a href="{{ '/projects/' | relative_url }}">Selected Technical Projects</a></h2>
       <div class="home-highlights">
         {% include selected_projects.liquid %}
       </div>
     {% endif %}
 
-    <!-- Sponsors -->
     {% if page.sponsors and page.sponsors.size > 0 %}
-      <style>
-        /* same heading look as the other sections (redefined here so the block is self-contained) */
-        .selected-link { text-decoration: none; color: inherit; font-size: 2.0em; font-weight: 400; margin-right: 10px; }
-        .selected-link:hover { text-decoration: underline; }
-        .selected-divider { flex-grow: 1; height: 1px; background-color: #ccc; }
-
-        .sponsors-row {
-          display: grid;
-          grid-auto-flow: column;
-          grid-auto-columns: minmax(0, 1fr);
-          align-items: center;
-          gap: clamp(8px, 2.2vw, 24px);
-          max-width: 840px;
-          margin: 18px auto 8px;
-        }
-        .sponsors-row a { display: flex; min-width: 0; align-items: center; justify-content: center; }
-        .sponsors-row img {
-          display: block;
-          width: auto;
-          height: auto;
-          max-width: 100%;
-          max-height: clamp(44px, 10vw, 110px);
-          margin-inline: auto;
-          object-fit: contain;
-          transform: scale(var(--sponsor-scale, 1));
-          transform-origin: center;
-        }
-      </style>
-
-      <!-- Fancy Divider (non-clickable title, matches Selected Projects) -->
-      <div style="display: flex; align-items: center; margin: 30px 0 10px;">
-        <span class="selected-link">Sponsors</span>
-        <div class="selected-divider"></div>
-      </div>
-
+      <h2 class="home-heading">Sponsors</h2>
       <div class="sponsors-row">
         {% for s in page.sponsors %}
           {% assign sponsor_img = s.image | prepend: 'assets/img/' | relative_url %}

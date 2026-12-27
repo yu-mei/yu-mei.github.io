@@ -1,0 +1,17 @@
+# Paper keys in papers.bib. Bounds are centered on each printed reference
+# in the original 2400 × 2400 Research_Directions.png, in image pixels.
+zhou2026dynamic:      { label: "JDSMC ’26",     x: 588,  y: 994,  w: 326, h: 76 }
+qi2024design:         { label: "TMech ’24",     x: 588,  y: 1072, w: 320, h: 76 }
+fairchild2023semi:    { label: "LDSC ’23",      x: 588,  y: 1150, w: 284, h: 76 }
+peng2026novel:        { label: "TIM ’26",       x: 1704, y: 774,  w: 220, h: 92 }
+yuan2025aft:          { label: "RA-L ’25",      x: 1944, y: 774,  w: 248, h: 92 }
+shi2023automated:     { label: "Sensors J. ’23", x: 1830, y: 1124, w: 392, h: 92 }
+mei2024simultaneous:  { label: "TMech ’24",     x: 1208, y: 902,  w: 304, h: 90 }
+wang2024mechanical:   { label: "RA-L ’24",      x: 786,  y: 1342, w: 260, h: 66 }
+mei2026bipolar:       { label: "TMech ’26",     x: 786,  y: 1410, w: 306, h: 66 }
+mei2026efficient:     { label: "T-RO ’26 (under review)", x: 786, y: 1506, w: 332, h: 122 }
+mei2025euler:         { label: "MECC ’25",      x: 1614, y: 1392, w: 276, h: 78 }
+fairchild2023physics: { label: "L-CSS ’23",     x: 1614, y: 1472, w: 276, h: 78 }
+mei2023simultaneous:  { label: "ACC ’23",       x: 884,  y: 2096, w: 248, h: 90 }
+mei2025fast:          { label: "MECC ’25",      x: 1200, y: 2026, w: 272, h: 90 }
+wang2026velocity:     { label: "RA-L ’26",      x: 1516, y: 2096, w: 252, h: 90 }

@@ -1,0 +1,39 @@
+<section class="research" aria-labelledby="research">
+  <h2 id="research" class="home-heading">Research Directions</h2>
+  {% capture references %}{% bibliography --group_by none --template research_paper %}{% endcapture %}
+  {% assign references = references | remove: '<li></li>' %}
+  <figure class="research-figure">
+    <div class="research-map">
+      <img
+        src="{{ '/assets/img/research/Research_Directions.png' | relative_url }}"
+        alt="Embodied sensorimotor intelligence. The body creates motion and contact, the senses provide feedback, and the brain sends control signals back to the body."
+        width="2400" height="2400"
+      >
+      {{ references }}
+    </div>
+    <figcaption>
+      <span>Fig. 1 &ensp; Select a label to read the paper.</span>
+      <details class="research-papers">
+        <summary>All {{ site.data.research_papers.size }} papers</summary>
+        {{ references }}
+      </details>
+    </figcaption>
+  </figure>
+
+  <h3 class="applications-title">Applications</h3>
+  <div class="applications">
+    <figure>
+      <figcaption>Healthcare<span>Soft exoskeleton glove</span></figcaption>
+      <img src="{{ '/assets/img/research/glove.jpg' | relative_url }}" alt="Soft robotic exoskeleton glove grasping a small football" width="900" height="1200" loading="lazy">
+    </figure>
+    <figure>
+      <figcaption>Agriculture<span>Blueberry field trial</span></figcaption>
+      {% include research_demo.liquid file="agriculture" alt="A soft robotic gripper opens and closes beside blueberry bushes during a field test" %}
+    </figure>
+    <figure>
+      <figcaption>Laboratory Automation<span>Test tube transfer</span></figcaption>
+      {% include research_demo.liquid file="laboratory" speed="6×" alt="A soft arm moves a test tube filled with blue liquid to a new position in a rack" %}
+    </figure>
+  </div>
+  <script defer src="{{ '/assets/js/research.js' | relative_url | bust_file_cache }}"></script>
+</section>

@@ -1,17 +1,62 @@
-# Paper keys in papers.bib. Bounds are centered on each printed reference
-# in the original 2400 × 2400 Research_Directions.png, in image pixels.
-zhou2026dynamic:      { label: "JDSMC ’26",     x: 588,  y: 994,  w: 326, h: 76 }
-qi2024design:         { label: "TMech ’24",     x: 588,  y: 1072, w: 320, h: 76 }
-fairchild2023semi:    { label: "LDSC ’23",      x: 588,  y: 1150, w: 284, h: 76 }
-peng2026novel:        { label: "TIM ’26",       x: 1704, y: 774,  w: 220, h: 92 }
-yuan2025aft:          { label: "RA-L ’25",      x: 1944, y: 774,  w: 248, h: 92 }
-shi2023automated:     { label: "Sensors J. ’23", x: 1830, y: 1124, w: 392, h: 92 }
-mei2024simultaneous:  { label: "TMech ’24",     x: 1208, y: 902,  w: 304, h: 90 }
-wang2024mechanical:   { label: "RA-L ’24",      x: 786,  y: 1342, w: 260, h: 66 }
-mei2026bipolar:       { label: "TMech ’26",     x: 786,  y: 1410, w: 306, h: 66 }
-mei2026efficient:     { label: "T-RO ’26 (under review)", x: 786, y: 1506, w: 332, h: 122 }
-mei2025euler:         { label: "MECC ’25",      x: 1614, y: 1392, w: 276, h: 78 }
-fairchild2023physics: { label: "L-CSS ’23",     x: 1614, y: 1472, w: 276, h: 78 }
-mei2023simultaneous:  { label: "ACC ’23",       x: 884,  y: 2096, w: 248, h: 90 }
-mei2025fast:          { label: "MECC ’25",      x: 1200, y: 2026, w: 272, h: 90 }
-wang2026velocity:     { label: "RA-L ’26",      x: 1516, y: 2096, w: 252, h: 90 }
+# References printed on Research_Directions.png, in diagram order.
+# Each box is [center x, center y, width, height] on the original 2400 px square.
+- label: "JDSMC ’26"
+  title: "Dynamic Modeling and Robust Gait Optimization of a Compliant Worm Robot"
+  url: https://arxiv.org/abs/2604.12031
+  box: [588, 994, 326, 76]
+- label: "TMech ’24"
+  title: "Design and Nonlinear Modeling of a Modular Cable-Driven Soft Robotic Arm"
+  url: https://doi.org/10.1109/TMECH.2024.3402609
+  box: [588, 1072, 320, 76]
+- label: "LDSC ’23"
+  title: "Semi-physical Modeling of Soft Pneumatic Actuators with Stiffness Tuning"
+  url: https://doi.org/10.1115/1.4064090
+  box: [588, 1150, 284, 76]
+- label: "TIM ’26"
+  title: "A Novel Shape Reconstruction Technique Using Flexible Differential Inductive Sensor Array"
+  url: https://doi.org/10.1109/TIM.2026.3742085
+  box: [1704, 774, 220, 92]
+- label: "RA-L ’25"
+  title: "AFT: Appearance-Based Feature Tracking for Markerless and Training-Free Shape Reconstruction of Soft Robots"
+  url: https://doi.org/10.1109/LRA.2025.3640973
+  box: [1944, 774, 248, 92]
+- label: "Sensors J. ’23"
+  title: "Automated Soft Pressure Sensor Array-Based Sea Lamprey Detection Using Machine Learning"
+  url: https://doi.org/10.1109/JSEN.2023.3249625
+  box: [1830, 1124, 392, 92]
+- label: "TMech ’24"
+  title: "Simultaneous Shape Reconstruction and Force Estimation of Soft Bending Actuators Using Distributed Inductive Curvature Sensors"
+  url: https://doi.org/10.1109/TMECH.2024.3397825
+  box: [1208, 902, 304, 90]
+- label: "RA-L ’24"
+  title: "Mechanical Design and Data-Enabled Predictive Control of a Planar Soft Robot"
+  url: https://doi.org/10.1109/LRA.2024.3434929
+  box: [786, 1342, 260, 66]
+- label: "TMech ’26"
+  title: "BiPneu: Design and Control of a Bipolar-Pressure Pneumatic System for Soft Robots"
+  url: https://doi.org/10.1109/TMECH.2026.3693622
+  box: [786, 1410, 306, 66]
+- label: "T-RO ’26 (under review)"
+  title: "Efficient Task-Space Control of Bellows-Actuated Soft Robotic Arms via Configuration-Aware Prediction"
+  url: https://arxiv.org/abs/2612.09247
+  box: [786, 1506, 332, 122]
+- label: "MECC ’25"
+  title: "Learning-Based Modeling of Soft Actuators Using Euler Spiral-Inspired Curvature"
+  url: https://doi.org/10.1016/j.ifacol.2025.12.222
+  box: [1614, 1392, 276, 78]
+- label: "L-CSS ’23"
+  title: "Physics-informed Online Estimation of Stiffness and Shape of Soft Robotic Manipulators"
+  url: https://doi.org/10.1109/LCSYS.2023.3337327
+  box: [1614, 1472, 276, 78]
+- label: "ACC ’23"
+  title: "Simultaneous Motion and Stiffness Control for Soft Pneumatic Manipulators Based on a Lagrangian-Based Dynamic Model"
+  url: https://doi.org/10.23919/ACC55779.2023.10156049
+  box: [884, 2096, 248, 90]
+- label: "MECC ’25"
+  title: "Fast Online Adaptive Neural MPC via Meta-Learning"
+  url: https://doi.org/10.1016/j.ifacol.2025.12.266
+  box: [1200, 2026, 272, 90]
+- label: "RA-L ’26"
+  title: "Velocity-Form Data-Enabled Predictive Control of Soft Robots under Unknown External Payloads"
+  url: https://doi.org/10.1109/LRA.2026.3703252
+  box: [1516, 2096, 252, 90]

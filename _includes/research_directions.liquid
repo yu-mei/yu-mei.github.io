@@ -1,7 +1,20 @@
 <section class="research" aria-labelledby="research">
-  <h2 id="research" class="home-heading">Research Directions</h2>
-  {% capture references %}{% bibliography --group_by none --template research_paper %}{% endcapture %}
-  {% assign references = references | remove: '<li></li>' %}
+  <link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url }}">
+  <h2 id="research" class="research-heading">Research Directions</h2>
+  {% capture references %}
+    <ol>
+      {% for paper in site.data.research_papers %}
+        {% comment %}Convert the 2400 px figure coordinates to percentages before CSS minification.{% endcomment %}
+        <li>
+          <a href="{{ paper.url }}" title="{{ paper.title | escape }}"
+             style="--x: {{ paper.box[0] | divided_by: 24.0 }}%; --y: {{ paper.box[1] | divided_by: 24.0 }}%;
+                    --w: {{ paper.box[2] | divided_by: 24.0 }}%; --h: {{ paper.box[3] | divided_by: 24.0 }}%;">
+            <strong>{{ paper.label }}</strong> <span>{{ paper.title | escape }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ol>
+  {% endcapture %}
   <figure class="research-figure">
     <div class="research-map">
       <img

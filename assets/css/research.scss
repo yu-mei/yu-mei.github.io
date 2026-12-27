@@ -1,0 +1,171 @@
+---
+---
+.research {
+  margin: 30px 0;
+  --ink: var(--global-text-color);
+  --muted: var(--global-text-color-light);
+  --link: var(--global-theme-color);
+  --rule: var(--global-divider-color);
+
+  .research-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 2em;
+    font-weight: 400;
+    line-height: 1.5;
+    margin: 0 0 10px;
+    &::after { content: ""; flex: 1; height: 1px; background-color: #ccc; }
+  }
+
+  .research-figure {
+    margin: 0 auto;
+    max-width: 600px;
+    figcaption {
+      margin-top: .4rem;
+      color: var(--muted);
+      text-align: center;
+      font-size: .9rem;
+      font-weight: 400;
+    }
+    ol { padding: 0; margin: 0; list-style: none; }
+  }
+
+  // Keep links aligned with the reference labels as the figure scales.
+  .research-map {
+    position: relative;
+    img { display: block; width: 100%; height: auto; border-radius: 5px; }
+    a {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--w);
+      height: var(--h);
+      transform: translate(-50%, -50%);
+      border-radius: 3px;
+      color: transparent;
+      font-size: 0;
+      &:hover, &:focus-visible {
+        outline: 2px solid #21588e;
+        background: rgba(38, 109, 187, .12);
+      }
+    }
+  }
+
+  .research-papers {
+    display: inline-block;
+    margin-left: .75rem;
+    summary {
+      cursor: pointer;
+      display: list-item;
+      color: var(--link);
+      font-weight: 500;
+    }
+    &[open] { display: block; margin: .4rem auto; }
+    &:not([open]) ol { display: none; }
+    ol { text-align: left; margin-top: .6rem; }
+    a {
+      display: grid;
+      grid-template-columns: 6.8rem 1fr;
+      padding: .5rem 0;
+      border-top: 1px solid var(--rule);
+      color: var(--link);
+      strong { font-weight: 500; color: var(--ink); }
+    }
+  }
+
+  .applications-title {
+    margin: 1.85rem 0 1rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: .15em;
+    font-weight: 600;
+  }
+
+  .applications {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 726px;
+    margin-inline: auto;
+    figure {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0;
+      gap: .65rem;
+    }
+    figcaption {
+      color: var(--ink);
+      text-align: center;
+      font-size: 1.05rem;
+      line-height: 1.4;
+      font-weight: 600;
+      span { display: block; color: var(--muted); font-size: .9rem; font-weight: 400; }
+    }
+    img, .research-demo {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    // Match the landscape clips' height without cropping the portrait.
+    img { width: 46.875%; object-fit: contain; }
+    .research-demo { aspect-ratio: 8 / 5; overflow: hidden; }
+  }
+
+  .research-demo {
+    position: relative;
+    background: var(--rule);
+    video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .demo-speed, i {
+      position: absolute;
+      bottom: 5px;
+      color: white;
+      background: rgb(5 16 25 / 72%);
+      pointer-events: none;
+    }
+    .demo-speed { left: 5px; font-size: 11px; padding: 0 4px; font-weight: 500; border-radius: 2px; }
+    button {
+      position: absolute;
+      inset: 0;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      background: transparent;
+      &:focus-visible { outline: solid 3px var(--link); outline-offset: -3px; }
+      i {
+        right: 5px;
+        width: 24px;
+        border-radius: 50%;
+        line-height: 24px;
+        font-size: 11px;
+      }
+      @media (hover: hover) {
+        &:not(:hover):not(:focus-visible) .fa-pause { opacity: 0; }
+      }
+    }
+  }
+}
+
+@media (max-width: 680px) {
+  .research .applications figcaption { font-size: .97rem; }
+}
+
+@media (max-width: 610px) {
+  .research {
+    .research-papers { display: block; margin: .3rem auto; }
+    .applications {
+      display: block;
+      max-width: 440px;
+      figure {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 40%;
+        padding: .55rem 0;
+        justify-items: center;
+      }
+      figcaption { text-align: left; justify-self: start; }
+    }
+  }
+}

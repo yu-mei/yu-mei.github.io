@@ -204,6 +204,16 @@ html[data-theme="dark"] {
       background: color-mix(in srgb, currentColor 9%, transparent);
       font-weight: 500;
     }
+    .paper-award {
+      display: flex;
+      align-items: baseline;
+      gap: .4rem;
+      margin-bottom: .2rem;
+      font-size: .875rem;
+      font-weight: 500;
+      line-height: 1.35;
+      i { color: #bf8618; }
+    }
     strong {
       display: block;
       margin: .35rem 0 .45rem;
@@ -223,6 +233,7 @@ html[data-theme="dark"] {
       .paper-venue { font-size: .8125rem; }
       strong { margin: .25rem 0; font-size: .875rem; line-height: 1.25; }
       .paper-meta { margin-bottom: .125rem; }
+      .paper-award { font-size: .75rem; margin-bottom: .125rem; }
     }
   }
 

@@ -31,6 +31,9 @@
               {% if paper_preview.role %}<span class="paper-role">{{ paper_preview.role }}</span>{% endif %}
               <span>{{ paper_preview.year }}{% if paper.submitted_to %} · Under review{% endif %}</span>
             </span>
+            {% for award in paper.awards %}
+              <span class="paper-award"><i class="fa-solid fa-trophy" aria-hidden="true"></i>{{ award | escape }}</span>
+            {% endfor %}
             {% if media != blank %}
               {% unless media contains '://' %}
                 {% assign media = media | prepend: '/assets/img/publication_preview/' | relative_url %}

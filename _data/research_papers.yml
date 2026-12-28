@@ -1,7 +1,10 @@
 # References printed on Research_Directions.png, in diagram order.
 # Each box is [center x, center y, width, height] on the original 2400 px square.
+# List wins only, using short plain-text labels for the hover panels.
 - label: "JDSMC ’26"
   key: zhou2026dynamic
+  awards:
+    - MECC 2026 Student Best Paper Award
   box: [588, 994, 326, 76]
 - label: "TMech ’24"
   key: qi2024design
@@ -20,6 +23,9 @@
   box: [1830, 1124, 392, 92]
 - label: "TMech ’24"
   key: mei2024simultaneous
+  awards:
+    - 2025 Best Mechatronics Paper Award
+    - Best Student Paper Award at AIM 2024
   box: [1208, 902, 304, 90]
 - label: "RA-L ’24"
   key: wang2024mechanical

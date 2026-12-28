@@ -103,7 +103,7 @@ html[data-theme="dark"] {
 
   .applications {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: .5rem;
     figure {
       container-type: inline-size;
@@ -199,8 +199,4 @@ html[data-theme="dark"] {
     .research-applications { width: 100%; max-width: 480px; margin-inline: auto; }
     .applications-title { margin: .75rem 0; }
   }
-}
-
-@media (max-width: 389.98px) {
-  .research .applications { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

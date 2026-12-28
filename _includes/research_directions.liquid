@@ -10,26 +10,30 @@
       >
       {% comment %}Convert the 2400 px figure coordinates to percentages before CSS minification.{% endcomment %}
       {% for paper in site.data.research_papers %}
-        {% capture media %}{% publication_preview paper.key %}{% endcapture %}
+        {% publication_preview paper.key %}
+        {% assign media = paper_preview.media %}
         {% assign half_width = paper.box[2] | divided_by: 2.0 %}
         {% assign half_height = paper.box[3] | divided_by: 2.0 %}
         <a href="{{ '/publications/' | relative_url }}#{{ paper.key }}"
-           {% if paper.label contains '(under review)' %}class="paper-under-review"{% endif %}
-           aria-label="{{ paper.label | escape }} — {{ paper.title | escape }}"
+           {% if paper.submitted_to %}class="paper-under-review"{% endif %}
+           aria-label="{{ paper.label | escape }} — {{ paper_preview.title | escape }}"
            aria-describedby="preview-{{ paper.key }}"
            style="left: {{ paper.box[0] | minus: half_width | divided_by: 24.0 }}%;
                   top: {{ paper.box[1] | minus: half_height | divided_by: 24.0 }}%;
                   width: {{ paper.box[2] | divided_by: 24.0 }}%; height: {{ paper.box[3] | divided_by: 24.0 }}%;">
           <span class="paper-preview" id="preview-{{ paper.key }}" role="tooltip" hidden>
-            <span class="paper-label" aria-hidden="true">{{ paper.label | escape }}</span>
-            <strong aria-hidden="true">{{ paper.title | escape }}</strong>
+            <span class="paper-venue">{{ paper.submitted_to | default: paper_preview.venue | escape }}</span>
+            <strong aria-hidden="true">{{ paper_preview.title | escape }}</strong>
+            <span class="paper-meta">
+              {% if paper_preview.role %}<span class="paper-role">{{ paper_preview.role }}</span>{% endif %}
+              <span>{{ paper_preview.year }}{% if paper.submitted_to %} · Under review{% endif %}</span>
+            </span>
             {% if media != blank %}
               {% unless media contains '://' %}
                 {% assign media = media | prepend: '/assets/img/publication_preview/' | relative_url %}
               {% endunless %}
               <img class="paper-visual" data-preview-src="{{ media | escape }}" alt="" decoding="async">
             {% endif %}
-            <span class="paper-summary">{{ paper.summary | escape }}</span>
           </span>
         </a>
       {% endfor %}

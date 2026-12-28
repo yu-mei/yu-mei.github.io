@@ -28,14 +28,7 @@ announcements:
   scrollable: true # adds a vertical scroll bar if there are more than 3 news items
   limit:  # leave blank to include all the news in the `_news` folder
 
-# Research-interest pills shown under the about description (edit/add/remove freely)
-research_tags:
-  - Soft Robotics Systems
-  - Learning-based Modeling and Control
-  - Sim-to-Real Robotics
-  - Mechatronics
-
-# Sponsors logos shown under Selected Projects (edit/add/remove freely)
+# Sponsor logos shown under Selected Honors
 sponsors:
   - name: National Science Foundation
     image: sponsors/NSF_logo.png
@@ -56,9 +49,15 @@ sponsors:
     size: 72
 ---
 
-I am a PhD student in the [Smart Microsystems Lab](https://smlab.msu.edu/) at [Michigan State University](https://msu.edu/), advised by [Prof. Xiaobo Tan](https://www.egr.msu.edu/~xbtan/) starting from 2021. Prior to joining MSU, I received my Bachelor degree in Robotics Engineering from the Department of Automation at [Southeast University](https://www.seu.edu.cn/english/) in 2020, advised by [Prof. Aiguo Song](https://scholar.google.com/citations?user=RjQ5TrEAAAAJ&hl=en).
+I am a roboticist studying how soft robots can use changes in their own shape to sense contact and adapt their motion.
 
-My research focuses on soft robotics, control systems and mechatronics, with an emphasis on soft actuator and sensor system design, as well as data-driven and learning-based modeling and control of robotic systems. 
+I am a final-year Ph.D. candidate in Electrical and Computer Engineering at [Michigan State University](https://msu.edu/), advised by [Prof. Xiaobo Tan](https://www.egr.msu.edu/~xbtan/) in the [Smart Microsystems Lab](https://smlab.msu.edu/). I earned my B.E. in Robotics Engineering from [Southeast University](https://www.seu.edu.cn/english/) in 2020, where I worked with [Prof. Aiguo Song](https://scholar.google.com/citations?user=RjQ5TrEAAAAJ&hl=en).
 
-I was recognized as an [ASME Dynamic Systems and Control Division (DSCD) Rising Star](https://sites.gatech.edu/mechatronics/dscdrisingstars/) in 2025. My work received the [DSCD Best Mechatronics Paper Award](https://sites.gatech.edu/mechatronics/bestpaperawards/) in 2025, the [Best Student Paper Award](https://smlab.msu.edu/news/yu-mei-received-aim-2025-best-student-paper-award/#:~:text=This%20work%2C%20%E2%80%9CSimultaneous%20shape%20reconstruction,Vaibhav%20Srivastava%2C%20and%20Xiaobo%20Tan.) at the IEEE/ASME International Conference on Advanced Intelligent Mechatronics (AIM) in 2024, and the [Best Student Paper Finalist](https://mecc2025.a2c2.org/student-best-paper/) at the Modeling, Estimation and Control Conference (MECC) in 2025.
+My research vision is to build intelligent robots that adapt reliably to real-world challenges. I pursue this vision by **developing embodied sensorimotor intelligence for autonomous systems to achieve safe, adaptive physical interaction**{:.font-weight-bold}.
+
+My Ph.D. research brings together three complementary directions in a coordinated sensorimotor loop.
+
+1. **Body** — Designing soft but strong robotic systems for physical interaction
+2. **Senses** — Advancing multimodal sensing of robots and their environments
+3. **Brain** — Integrating physics and learning for intelligent control
 

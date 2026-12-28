@@ -25,9 +25,8 @@
       {{ references }}
     </div>
     <figcaption>
-      <span>Fig. 1 &ensp; Select a label to read the paper.</span>
       <details class="research-papers">
-        <summary>All {{ site.data.research_papers.size }} papers</summary>
+        <summary><strong class="font-weight-bold">All {{ site.data.research_papers.size }} papers</strong></summary>
         {{ references }}
       </details>
     </figcaption>
@@ -36,15 +35,18 @@
   <h3 class="applications-title">Applications</h3>
   <div class="applications">
     <figure>
-      <figcaption>Healthcare<span>Soft exoskeleton glove</span></figcaption>
-      <img src="{{ '/assets/img/research/glove.jpg' | relative_url }}" alt="Soft robotic exoskeleton glove grasping a small football" width="900" height="1200" loading="lazy">
+      <figcaption>Healthcare</figcaption>
+      <div class="healthcare-images">
+        <img src="{{ '/assets/img/research/glove.jpg' | relative_url }}" alt="Soft robotic exoskeleton glove grasping a small football" width="900" height="1200" loading="lazy">
+        <img src="{{ '/assets/img/research/endoscope.webp' | relative_url }}" alt="Concept illustration of a flexible robotic endoscope entering the stomach through the esophagus" title="Robotic endoscopy · AI-generated concept illustration" width="1086" height="1448" loading="lazy">
+      </div>
     </figure>
     <figure>
-      <figcaption>Agriculture<span>Blueberry field trial</span></figcaption>
+      <figcaption>Agriculture</figcaption>
       {% include research_demo.liquid file="agriculture" alt="A soft robotic gripper opens and closes beside blueberry bushes during a field test" %}
     </figure>
     <figure>
-      <figcaption>Laboratory Automation<span>Test tube transfer</span></figcaption>
+      <figcaption>Laboratory Automation</figcaption>
       {% include research_demo.liquid file="laboratory" speed="6×" alt="A soft arm moves a test tube filled with blue liquid to a new position in a rack" %}
     </figure>
   </div>

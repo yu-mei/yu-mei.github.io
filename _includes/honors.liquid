@@ -1,0 +1,64 @@
+{% assign honors = site.data.honors %}
+{% if include.selected %}
+  {% assign honors = honors | slice: 0, 6 %}
+{% endif %}
+<style>
+  .honors-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+  }
+  .honors-list li {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: 0.1rem 1rem;
+    padding: 0.55rem 0;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .honors-list li + li {
+    border-top: 1px solid var(--global-divider-color);
+  }
+  .honors-list .honors-date {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .honors-list strong,
+  .honors-list a {
+    font-weight: 500;
+  }
+  .honors-list .honors-detail {
+    display: block;
+    font-size: 0.92em;
+  }
+  @media (max-width: 480px) {
+    .honors-list li {
+      grid-template-columns: 1fr;
+    }
+    .honors-list .honors-date {
+      font-size: 0.9em;
+    }
+  }
+</style>
+<ul class="honors-list">
+  {% for honor in honors %}
+    <li>
+      <span class="honors-date">{{ honor.date }}</span>
+      <span>
+        {% if honor.url -%}
+          <a href="{{ honor.url | escape }}">{{ honor.title | escape }}</a>
+        {%- else -%}
+          <strong>{{ honor.title | escape }}</strong>
+        {%- endif %},
+        {% if include.selected and honor.short %}
+          {{ honor.short | escape }}
+        {% else %}
+          {{ honor.organization | escape }}
+        {% endif %}
+        {% if honor.detail and include.selected != true %}
+          <span class="honors-detail">{{ honor.detail | escape }}</span>
+        {% endif %}
+      </span>
+    </li>
+  {% endfor %}
+</ul>

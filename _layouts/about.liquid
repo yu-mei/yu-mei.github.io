@@ -41,59 +41,7 @@ layout: default
 
     <div class="clearfix">
       {{ content }}
-
-    <!-- Research interests (kept INSIDE .clearfix so it sits right under the text, not below the photo) -->
-    {% if page.research_tags and page.research_tags.size > 0 %}
-      <style>
-        .research-interests {
-          clear: none; /* sit right under the text; set to `both` to drop below the photo */
-          margin: 12px 0 8px;
-        }
-        .research-interests-title {
-          text-transform: uppercase;
-          letter-spacing: 0.06em;
-          font-weight: 600;
-          font-size: 0.78rem;
-          color: var(--global-text-color-light);
-          margin-bottom: 6px;
-        }
-        .research-tags {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 6px;
-          max-width: 620px; /* keep pills under the text column; wraps onto ~two lines */
-        }
-        .research-tag {
-          display: inline-block;
-          padding: 4px 10px;
-          border-radius: 999px;
-          font-size: 0.85rem;
-          font-weight: 400; /* pill text weight */
-          line-height: 1.4;
-          color: var(--global-theme-color);
-          border: 1px solid var(--global-divider-color); /* fallback for older browsers */
-          border: 1px solid color-mix(in srgb, var(--global-theme-color) 22%, transparent);
-          background-color: rgba(0, 0, 0, 0.03); /* fallback for older browsers */
-          background-color: color-mix(in srgb, var(--global-theme-color) 9%, transparent);
-          transition: background-color 0.2s ease, border-color 0.2s ease;
-        }
-        .research-tag:hover {
-          background-color: color-mix(in srgb, var(--global-theme-color) 18%, transparent);
-          border-color: color-mix(in srgb, var(--global-theme-color) 38%, transparent);
-        }
-      </style>
-
-      <div class="research-interests">
-        <div class="research-interests-title">Research Interests</div>
-        <div class="research-tags">
-          {% for tag in page.research_tags %}
-            <span class="research-tag">{{ tag }}</span>
-          {% endfor %}
-        </div>
-      </div>
-    {% endif %}
     </div>
-    <!-- end .clearfix -->
 
     <!-- Announcement banner (red box; toggle with `announcement_banner.enabled` in about.md front matter) -->
     {% if page.announcement_banner.enabled and page.announcement_banner.text != blank %}
@@ -246,6 +194,15 @@ layout: default
         {% include selected_projects.liquid %}
       </div>
     {% endif %}
+
+    <!-- Selected Honors -->
+    <section aria-labelledby="selected-honors">
+      <div style="display: flex; align-items: center; margin: 30px 0 10px;">
+        <a id="selected-honors" href="{{ '/honors/' | relative_url }}" class="selected-link">Selected Honors</a>
+        <div class="selected-divider"></div>
+      </div>
+      {% include honors.liquid selected=true %}
+    </section>
 
     <!-- Sponsors -->
     {% if page.sponsors and page.sponsors.size > 0 %}

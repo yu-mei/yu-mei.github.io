@@ -1,6 +1,6 @@
 {% assign honors = site.data.honors %}
 {% if include.selected %}
-  {% assign honors = honors | slice: 0, 6 %}
+  {% assign honors = honors | where: 'selected', true %}
 {% endif %}
 <style>
   .honors-list {
@@ -49,12 +49,7 @@
           <a href="{{ honor.url | escape }}">{{ honor.title | escape }}</a>
         {%- else -%}
           <strong>{{ honor.title | escape }}</strong>
-        {%- endif %},
-        {% if include.selected and honor.short %}
-          {{ honor.short | escape }}
-        {% else %}
-          {{ honor.organization | escape }}
-        {% endif %}
+        {%- endif %}
         {% if honor.detail and include.selected != true %}
           <span class="honors-detail">{{ honor.detail | escape }}</span>
         {% endif %}

@@ -1,64 +1,53 @@
-# Keep the most recent first. The homepage shows the first six entries.
+# Keep the most recent first. Mark homepage highlights with selected: true.
 - date: Nov. 2026
-  title: Dissertation Completion Fellowship
-  organization: Michigan State University
+  title: Michigan State University Dissertation Completion Fellowship
+  selected: true
   detail: One of 32 recipients university-wide
 
-- date: Oct. 2026
-  title: Student Best Paper Award (coauthor)
-  organization: Modeling, Estimation and Control Conference (MECC)
-  short: MECC
-  url: https://mecc2026.a2c2.org/best-student-paper-nomination/
-
 - date: May 2026
-  title: 2025 Best Joint Journal/Conference Paper Award on Mechatronics
-  organization: ASME Dynamic Systems and Control Division (DSCD)
-  short: ASME DSCD
+  title: 2025 ASME DSCD Best Joint Journal/Conference Paper Award on Mechatronics
+  selected: true
+  detail: ASME Dynamic Systems and Control Division
   url: https://sites.gatech.edu/mechatronics/bestpaperawards/
 
 - date: Oct. 2025
-  title: Rising Star
-  organization: ASME Dynamic Systems and Control Division (DSCD)
-  short: ASME DSCD
+  title: ASME DSCD Rising Star
+  selected: true
+  detail: ASME Dynamic Systems and Control Division
   url: https://sites.gatech.edu/mechatronics/dscdrisingstars/
 
 - date: Oct. 2025
-  title: Best Student Paper Finalist
-  organization: Modeling, Estimation and Control Conference (MECC)
-  short: MECC
+  title: MECC Best Student Paper Finalist
+  selected: true
+  detail: Modeling, Estimation and Control Conference
   url: https://mecc2025.a2c2.org/student-best-paper/
 
 - date: Jul. 2024
-  title: Best Student Paper Award
-  organization: IEEE/ASME International Conference on Advanced Intelligent Mechatronics (AIM)
-  short: IEEE/ASME AIM
+  title: IEEE/ASME AIM Best Student Paper Award
+  selected: true
+  detail: IEEE/ASME International Conference on Advanced Intelligent Mechatronics
   url: https://smlab.msu.edu/news/yu-mei-received-aim-2025-best-student-paper-award/
 
 - date: 2023–2025
   title: Student Travel Award
-  organization: MECC 2025, AIM 2024, ACC 2023
+  detail: MECC 2025, AIM 2024, ACC 2023
 
 - date: Aug. 2021
-  title: Engineering Distinguished Scholar Fellowship
-  organization: Michigan State University
+  title: Michigan State University Engineering Distinguished Scholar Fellowship
   detail: One recipient per department
 
 - date: Jun. 2020
-  title: Outstanding Graduate
-  organization: Southeast University
+  title: Southeast University Outstanding Graduate
   detail: Top 3%
 
 - date: Jun. 2020
-  title: Bosch Scholarship
-  organization: Southeast University
+  title: Southeast University Bosch Scholarship
   detail: One of four recipients university-wide
 
 - date: Apr. 2019
-  title: Meritorious Winner
-  organization: Interdisciplinary Contest in Modeling (ICM)
+  title: Interdisciplinary Contest in Modeling (ICM) Meritorious Winner
   detail: Top 5%
 
 - date: 2017–2019
-  title: Merit Student
-  organization: Southeast University
+  title: Southeast University Merit Student
   detail: Top 10%

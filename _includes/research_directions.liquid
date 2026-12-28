@@ -1,5 +1,5 @@
 <section class="research" aria-labelledby="research">
-  <link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/research.scss' | relative_url | bust_file_cache | replace: 'research.scss', 'research.css' }}">
   <h2 id="research" class="research-heading">Research Directions</h2>
   <figure class="research-figure">
     <div class="research-map">
@@ -10,10 +10,14 @@
       >
       {% comment %}Convert the 2400 px figure coordinates to percentages before CSS minification.{% endcomment %}
       {% for paper in site.data.research_papers %}
+        {% assign half_width = paper.box[2] | divided_by: 2.0 %}
+        {% assign half_height = paper.box[3] | divided_by: 2.0 %}
         <a href="{{ paper.url }}" title="{{ paper.title | escape }}"
+           {% if paper.label contains '(under review)' %}class="paper-under-review"{% endif %}
            aria-label="{{ paper.label | escape }} — {{ paper.title | escape }}"
-           style="--x: {{ paper.box[0] | divided_by: 24.0 }}%; --y: {{ paper.box[1] | divided_by: 24.0 }}%;
-                  --w: {{ paper.box[2] | divided_by: 24.0 }}%; --h: {{ paper.box[3] | divided_by: 24.0 }}%;"></a>
+           style="left: {{ paper.box[0] | minus: half_width | divided_by: 24.0 }}%;
+                  top: {{ paper.box[1] | minus: half_height | divided_by: 24.0 }}%;
+                  width: {{ paper.box[2] | divided_by: 24.0 }}%; height: {{ paper.box[3] | divided_by: 24.0 }}%;"></a>
       {% endfor %}
     </div>
   </figure>

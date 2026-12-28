@@ -50,12 +50,13 @@ sponsors:
 ---
 
 I build robots that expand our ability to interact with and explore the physical world. I develop intelligent soft robots by solving fundamental challenges in sensing and control, with physics-based and learning-based methods. Working closely with researchers across disciplines, I translate these advances into robotic systems that address real-world problems.
+{:.research-intro}
 
 I am a final-year Ph.D. candidate in Electrical and Computer Engineering at [Michigan State University](https://msu.edu/), advised by [Prof. Xiaobo Tan](https://www.egr.msu.edu/~xbtan/) in the [Smart Microsystems Lab](https://smlab.msu.edu/). I earned my B.E. in Robotics Engineering from [Southeast University](https://www.seu.edu.cn/english/) in 2020, where I worked with [Prof. Aiguo Song](https://scholar.google.com/citations?user=RjQ5TrEAAAAJ&hl=en).
 
 My research vision is to build intelligent robotic systems capable of safe interaction and reliable adaptation to address real-world challenges. In pursuit of this vision, my research agenda is centered on **developing embodied sensorimotor intelligence for autonomous systems to achieve safe, adaptive physical interaction**{:.font-weight-bold}.
 
-My Ph.D. research established the foundations for this intelligence by advancing three complementary directions toward their integration into a coordinated sensorimotor loop ([Fig. 1](#research)).
+My Ph.D. research established the foundations for this intelligence by advancing three complementary directions toward their integration into a coordinated sensorimotor loop.
 
 1. **Body**{:.direction-body} — Designing soft but strong robotic systems for physical interaction
 2. **Senses**{:.direction-senses} — Advancing multimodal sensing of robots and their environments

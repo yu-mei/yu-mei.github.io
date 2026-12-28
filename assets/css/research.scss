@@ -1,5 +1,19 @@
 ---
 ---
+.research-intro {
+  display: flow-root;
+  padding: .8rem 1.1rem;
+  border-inline-start: 3px solid #85938e;
+  background: rgba(126, 142, 136, .09);
+  font: italic 1.1rem/1.55 Georgia, "Times New Roman", serif;
+  text-wrap: pretty;
+}
+
+@media (max-width: 575px) {
+  .profile:has(+ .clearfix .research-intro) { margin-bottom: .75rem; }
+  .research-intro { font-size: 1rem; }
+}
+
 .direction-body { color: #2f5597; }
 .direction-senses { color: #548235; }
 .direction-brain { color: #c55a11; }
@@ -37,31 +51,26 @@ html[data-theme="dark"] {
   .research-map {
     position: relative;
     container-type: inline-size;
-    isolation: isolate;
     img { display: block; width: 100%; height: auto; border-radius: 5px; }
     a {
       position: absolute;
       cursor: pointer;
       border-radius: 3px;
-      // Recolor the printed text without obscuring the pale diagram beneath it.
-      &::before, &::after {
+      // Keep the original charcoal lettering and underline each paper label.
+      &::after {
         content: "";
         position: absolute;
-        background: #0559b6;
-      }
-      &::before { inset: 0; mix-blend-mode: lighten; }
-      &::after {
+        background: #262626;
         left: 8.5%;
         width: 83%;
         top: calc(50% + 1cqw);
         height: 1px;
       }
       // Leave the status on the second line unstyled.
-      &.paper-under-review::before { bottom: 50%; }
       &.paper-under-review::after { left: 18%; width: 64%; top: 47%; }
       &:hover, &:focus-visible {
-        outline: 2px solid #21588e;
-        background: rgba(38, 109, 187, .12);
+        outline: 2px solid #262626;
+        background: rgba(0, 0, 0, .08);
       }
     }
   }

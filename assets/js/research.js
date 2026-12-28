@@ -7,6 +7,25 @@
   const footer = document.querySelector("footer.fixed-bottom");
   let active;
 
+  // Keep the full venue readable. Use the diagram's abbreviation only below 12px.
+  function fitVenue(venue) {
+    const [full, short] = venue.children;
+    full.classList.remove("sr-only");
+    full.style.fontSize = "";
+    const width = venue.clientWidth;
+    const scale = (width - 1) / full.getBoundingClientRect().width;
+    if (scale < 1) full.style.fontSize = `max(.75rem, ${scale}em)`;
+    const abbreviate = full.getBoundingClientRect().width > width;
+    full.classList.toggle("sr-only", abbreviate);
+    short.hidden = !abbreviate;
+  }
+
+  const venueObserver = new ResizeObserver((entries) => {
+    for (const { target, contentRect } of entries) {
+      if (contentRect.width) fitVenue(target);
+    }
+  });
+
   function positionPreview() {
     if (!active) return;
     const bounds = map.getBoundingClientRect();
@@ -46,6 +65,7 @@
 
   for (const preview of map.querySelectorAll(".paper-preview")) {
     const link = preview.parentElement;
+    venueObserver.observe(preview.querySelector(".paper-venue"));
     const image = preview.querySelector(".paper-visual");
     image?.addEventListener("error", () => {
       image.remove();

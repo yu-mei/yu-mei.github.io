@@ -179,11 +179,16 @@ html[data-theme="dark"] {
       margin: .25rem 0;
     }
     .paper-venue {
+      display: flex;
+      align-items: center;
+      flex: 0 0 1.25em;
       color: var(--link);
       font-size: .875rem;
       line-height: 1.25;
       font-weight: 600;
-      text-wrap: balance;
+      white-space: nowrap;
+      letter-spacing: -.01em;
+      span { color: inherit; }
     }
     .paper-meta {
       display: flex;

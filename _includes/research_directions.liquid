@@ -22,7 +22,10 @@
                   top: {{ paper.box[1] | minus: half_height | divided_by: 24.0 }}%;
                   width: {{ paper.box[2] | divided_by: 24.0 }}%; height: {{ paper.box[3] | divided_by: 24.0 }}%;">
           <span class="paper-preview" id="preview-{{ paper.key }}" role="tooltip" hidden>
-            <span class="paper-venue">{{ paper.submitted_to | default: paper_preview.venue | escape }}</span>
+            <span class="paper-venue">
+              <span>{{ paper.submitted_to | default: paper_preview.venue | escape }}</span>
+              <span aria-hidden="true" hidden>{{ paper.label | split: ' ’' | first | escape }}</span>
+            </span>
             <strong aria-hidden="true">{{ paper_preview.title | escape }}</strong>
             <span class="paper-meta">
               {% if paper_preview.role %}<span class="paper-role">{{ paper_preview.role }}</span>{% endif %}

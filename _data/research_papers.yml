@@ -1,6 +1,6 @@
 # References printed on Research_Directions.png, in diagram order.
 # Each box is [center x, center y, width, height] on the original 2400 px square.
-# List wins only, using short plain-text labels for the hover panels.
+# Include paper awards and finalist selections, labeling finalists explicitly.
 - label: "JDSMC ’26"
   key: zhou2026dynamic
   awards:
@@ -39,6 +39,8 @@
   box: [786, 1506, 332, 122]
 - label: "MECC ’25"
   key: mei2025euler
+  awards:
+    - Best Student Paper Finalist at MECC 2025
   box: [1614, 1392, 276, 78]
 - label: "L-CSS ’23"
   key: fairchild2023physics

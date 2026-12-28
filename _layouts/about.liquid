@@ -41,6 +41,16 @@ layout: default
 
     <div class="home-bio">
       {{ content }}
+      {% if page.research_tags.size > 0 %}
+        <section class="research-interests" aria-labelledby="interests">
+          <h2 id="interests">Research Interests</h2>
+          <ul class="research-tags">
+            {% for tag in page.research_tags %}
+              <li>{{ tag | escape }}</li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
     </div>
 
     <!-- Announcement banner (red box; toggle with `announcement_banner.enabled` in about.md front matter) -->

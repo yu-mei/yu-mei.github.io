@@ -28,6 +28,12 @@ announcements:
   scrollable: true # adds a vertical scroll bar if there are more than 3 news items
   limit:  # leave blank to include all the news in the `_news` folder
 
+research_tags:
+  - Soft Robotics
+  - Embodied AI
+  - Control
+  - Mechatronics
+
 # Sponsor logos shown under Selected Honors
 sponsors:
   - name: National Science Foundation
@@ -56,11 +62,11 @@ sponsors:
 
 I am a final-year Ph.D. candidate in Electrical and Computer Engineering at [Michigan State University](https://msu.edu/), advised by [Prof. Xiaobo Tan](https://www.egr.msu.edu/~xbtan/) in the [Smart Microsystems Lab](https://smlab.msu.edu/). I earned my B.E. in Robotics Engineering from [Southeast University](https://www.seu.edu.cn/english/) in 2020, where I worked with [Prof. Aiguo Song](https://scholar.google.com/citations?user=RjQ5TrEAAAAJ&hl=en).
 
-My research vision is to build intelligent robotic systems capable of safe interaction and reliable adaptation to address real-world challenges. In pursuit of this vision, my research agenda is centered on **developing embodied sensorimotor intelligence for autonomous systems to achieve safe, adaptive physical interaction**{:.font-weight-bold}.
+My research vision is to build intelligent robotic systems that can interact safely with the physical world and adapt reliably to changing environments. In pursuit of this vision, my research agenda is centered on **developing embodied sensorimotor intelligence for autonomous systems to achieve safe, adaptive physical interaction**{:.font-weight-bold}.
 
-My Ph.D. research established the foundations for this intelligence by advancing three complementary directions toward their integration into a coordinated sensorimotor loop.
+My Ph.D. research in soft robotics spans **novel robot design, precise sensing, and physics-based and learning-based approaches to modeling and control**{:.font-weight-bold}. These three complementary research directions lay the foundation for a coordinated sensorimotor loop connecting the robot’s body, senses, and brain.
 
-1. **Body**{:.direction-body} — Designing soft but strong robotic systems for physical interaction
-2. **Senses**{:.direction-senses} — Advancing multimodal sensing of robots and their environments
-3. **Brain**{:.direction-brain} — Integrating physics and learning for intelligent control
+1. **Body**{:.direction-body} – Designing soft yet strong robotic systems for physical interaction
+2. **Senses**{:.direction-senses} – Developing precise, multimodal sensing of robots and their environments
+3. **Brain**{:.direction-brain} – Integrating physics and learning for intelligent modeling and control
 

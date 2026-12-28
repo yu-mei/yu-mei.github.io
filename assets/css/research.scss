@@ -10,7 +10,12 @@
   padding: .75rem 1rem;
   border-inline-start: 3px solid #85938e;
   background: rgba(126, 142, 136, .09);
-  font: italic 1rem/1.5 Georgia, "Times New Roman", serif;
+  font: italic .9rem/1.65 Georgia, "Times New Roman", serif;
+
+  span {
+    display: block;
+    text-wrap: balance;
+  }
 }
 
 @media (max-width: 575.98px) {

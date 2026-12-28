@@ -32,7 +32,7 @@
               <span>{{ paper_preview.year }}{% if paper.submitted_to %} · Under review{% endif %}</span>
             </span>
             {% for award in paper.awards %}
-              <span class="paper-award"><i class="fa-solid fa-trophy" aria-hidden="true"></i>{{ award | escape }}</span>
+              <span class="paper-award"><span aria-hidden="true">:trophy:</span>{{ award | escape }}</span>
             {% endfor %}
             {% if media != blank %}
               {% unless media contains '://' %}

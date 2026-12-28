@@ -10,6 +10,7 @@
       >
       {% comment %}Convert the 2400 px figure coordinates to percentages before CSS minification.{% endcomment %}
       {% for paper in site.data.research_papers %}
+        {% capture media %}{% publication_preview paper.key %}{% endcapture %}
         {% assign half_width = paper.box[2] | divided_by: 2.0 %}
         {% assign half_height = paper.box[3] | divided_by: 2.0 %}
         <a href="{{ '/publications/' | relative_url }}#{{ paper.key }}"
@@ -22,7 +23,13 @@
           <span class="paper-preview" id="preview-{{ paper.key }}" role="tooltip" hidden>
             <span class="paper-label" aria-hidden="true">{{ paper.label | escape }}</span>
             <strong aria-hidden="true">{{ paper.title | escape }}</strong>
-            {{ paper.summary | escape }}
+            {% if media != blank %}
+              {% unless media contains '://' %}
+                {% assign media = media | prepend: '/assets/img/publication_preview/' | relative_url %}
+              {% endunless %}
+              <img class="paper-visual" data-preview-src="{{ media | escape }}" alt="" decoding="async">
+            {% endif %}
+            <span class="paper-summary">{{ paper.summary | escape }}</span>
           </span>
         </a>
       {% endfor %}

@@ -1,7 +1,8 @@
-// Keep the paper preview inside the diagram's width and clear of the fixed navigation.
+// Use the neighboring column so a preview never hides other references on desktop.
 (() => {
   const map = document.querySelector(".research-map");
   if (!map) return;
+  const applications = document.querySelector(".research-applications");
   const navbar = document.querySelector("#navbar.fixed-top");
   const footer = document.querySelector("footer.fixed-bottom");
   let active;
@@ -10,16 +11,32 @@
     if (!active) return;
     const bounds = map.getBoundingClientRect();
     const label = active.parentElement.getBoundingClientRect();
-    const above = label.top - (navbar?.offsetHeight || 0);
-    const below = window.innerHeight - (footer?.offsetHeight || 0) - label.bottom;
-    const width = active.offsetWidth;
-    const height = active.offsetHeight;
+    const panel = applications?.getBoundingClientRect();
     const gap = 8;
-    const center = (label.width - width) / 2;
-    const left = Math.max(bounds.left - label.left, Math.min(center, bounds.right - label.left - width));
-    const top = above >= height + gap || above >= below ? -height - gap : label.height + gap;
-    active.style.left = left + "px";
-    active.style.top = top + "px";
+    const top = (navbar?.offsetHeight || 0) + gap;
+    const bottom = window.innerHeight - (footer?.offsetHeight || 0) - gap;
+    // A keyboard-focused link can stay focused as the user scrolls away.
+    active.hidden = label.bottom < top || label.top > bottom;
+    if (active.hidden) return;
+    const above = label.top - top - gap;
+    const below = bottom - label.bottom - gap;
+    const beside = panel && panel.left >= bounds.right;
+    const available = beside ? bottom - top : Math.max(above, below);
+    active.style.maxHeight = available + "px";
+    active.style.width = beside ? panel.width + "px" : "";
+    active.style.height = beside ? panel.height + "px" : "";
+    active.classList.toggle("compact", available < 340);
+
+    const height = active.offsetHeight;
+    if (beside) {
+      active.style.left = panel.left - label.left + "px";
+      active.style.top = Math.max(top, Math.min(panel.top, bottom - height)) - label.top + "px";
+    } else {
+      const width = active.offsetWidth;
+      const center = label.left + (label.width - width) / 2;
+      active.style.left = Math.max(bounds.left, Math.min(center, bounds.right - width)) - label.left + "px";
+      active.style.top = (above >= below ? -height - gap : label.height + gap) + "px";
+    }
   }
 
   function hidePreview() {
@@ -29,9 +46,16 @@
 
   for (const preview of map.querySelectorAll(".paper-preview")) {
     const link = preview.parentElement;
+    const image = preview.querySelector(".paper-visual");
+    image?.addEventListener("error", () => {
+      image.remove();
+      positionPreview();
+    });
     function show() {
       hidePreview();
       active = preview;
+      // Some publication GIFs are large. Request each only on first use.
+      if (image && !image.src) image.src = image.dataset.previewSrc;
       preview.hidden = false;
       positionPreview();
     }

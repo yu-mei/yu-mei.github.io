@@ -17,7 +17,7 @@
   box: [588, 1150, 284, 76]
 - label: "TIM ’26"
   title: "A Novel Shape Reconstruction Technique Using Flexible Differential Inductive Sensor Array"
-  summary: "The method reconstructs an object’s shape from measurements taken by a flexible array of differential inductive sensors."
+  summary: "Flexible inductive sensors measure curvature to reconstruct a pipe’s surface and reveal the shape of a dent."
   key: peng2026novel
   box: [1704, 774, 220, 92]
 - label: "RA-L ’25"

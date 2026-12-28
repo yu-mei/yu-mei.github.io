@@ -110,11 +110,20 @@ html[data-theme="dark"] {
     margin: 0 auto;
     width: 100%;
     max-width: 500px;
+
+    figcaption {
+      margin-top: .625rem;
+      text-align: center;
+      font-size: .95rem;
+      font-weight: 500;
+      i { margin-left: .25rem; font-size: .8em; }
+    }
   }
 
   // Keep links aligned with the reference labels as the figure scales.
   .research-map {
     position: relative;
+    z-index: 1;
     container-type: inline-size;
     img { display: block; width: 100%; height: auto; border-radius: 5px; }
     a {
@@ -136,7 +145,39 @@ html[data-theme="dark"] {
       &:hover, &:focus-visible {
         outline: 2px solid #262626;
         background: rgba(0, 0, 0, .08);
+        text-decoration: none;
       }
+    }
+  }
+
+  .paper-preview {
+    position: absolute;
+    z-index: 1;
+    // Keep every reference clickable when a preview overlaps nearby labels.
+    pointer-events: none;
+    width: min(21rem, 96cqw);
+    padding: .8rem 1rem;
+    background: var(--global-card-bg-color);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .18);
+    font-size: .875rem;
+    line-height: 1.4;
+    font-weight: 400;
+    text-wrap: pretty;
+
+    .paper-label {
+      color: var(--link);
+      font-size: .8rem;
+      font-weight: 600;
+    }
+    strong {
+      display: block;
+      margin: .2rem 0 .4rem;
+      font-size: .95rem;
+      line-height: 1.3;
+      font-weight: 600;
     }
   }
 
@@ -204,7 +245,6 @@ html[data-theme="dark"] {
     font-size: 1.5rem;
     font-weight: 600;
     line-height: 1;
-    &:hover, &:focus-visible { color: var(--link); }
   }
 
   .research-demo {

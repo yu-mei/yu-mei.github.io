@@ -40,11 +40,24 @@
         <figcaption>Laboratory Automation</figcaption>
         {% include research_demo.liquid file="laboratory" speed="6×" alt="A soft arm moves a test tube filled with blue liquid to a new position in a rack" %}
       </figure>
-      <a class="more-projects" href="{{ '/projects/' | relative_url }}">
-        <i class="fa-solid fa-ellipsis" aria-hidden="true"></i>
-        More projects
-      </a>
+      <figure>
+        <figcaption>Underwater Exploration</figcaption>
+        <img src="{{ '/assets/img/research/underwater-octopus-arm.jpg' | relative_url }}" alt="Octopus-inspired soft robotic arm bending underwater in a test tank" width="573" height="291" loading="lazy">
+      </figure>
+      <figure>
+        <figcaption>Infrastructure Inspection</figcaption>
+        <img src="{{ '/assets/img/research/in-pipe-worm-robot.jpg' | relative_url }}" alt="Worm-inspired robot with a flexible bellows body for inspecting pipes" width="1000" height="879" loading="lazy">
+      </figure>
+      <figure>
+        <figcaption>Advanced Manufacturing</figcaption>
+        <img src="{{ '/assets/img/research/manufacturing.webp' | relative_url }}" alt="AI-generated concept of a soft robotic gripper aligning a gear for assembly" title="Robotic assembly · AI-generated concept illustration" width="1586" height="992" loading="lazy">
+      </figure>
+      <figure class="space-exploration">
+        <figcaption>Space Exploration</figcaption>
+        <img src="{{ '/assets/img/research/space.webp' | relative_url }}" alt="AI-generated concept of a lunar rover collecting a rock with a soft gripper" title="Lunar sample collection · AI-generated concept illustration" width="1586" height="992" loading="lazy">
+      </figure>
     </div>
+    <a class="applications-more" href="{{ '/projects/' | relative_url }}" aria-label="Explore more projects">…</a>
   </div>
   <script defer src="{{ '/assets/js/research.js' | relative_url | bust_file_cache }}"></script>
 </section>

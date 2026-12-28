@@ -41,7 +41,15 @@
 
       // Leave space for the fixed navigation and the card's top padding.
       > .row[id] { scroll-margin-top: 6rem; }
-      &:has(> .row:target) { border-color: var(--global-theme-color); }
+      &:has(> .row:target) {
+        background-color: #e4f1ff;
+        border-color: #76a8df;
+
+        html[data-theme="dark"] & {
+          background-color: #17334d;
+          border-color: #629bd0;
+        }
+      }
 
       .preview {
         display: inline-block;

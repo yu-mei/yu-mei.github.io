@@ -33,11 +33,10 @@ html[data-theme="dark"] {
   clear: both;
   margin: 1rem 0 1.5rem;
   display: grid;
-  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
-  column-gap: 1.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.25rem;
   align-items: center;
   --ink: var(--global-text-color);
-  --muted: var(--global-text-color-light);
   --link: var(--global-theme-color);
   --rule: var(--global-divider-color);
 
@@ -88,9 +87,9 @@ html[data-theme="dark"] {
   }
 
   .applications-title {
-    margin: 0 0 1rem;
+    margin: 0 0 .7rem;
     text-align: center;
-    color: var(--muted);
+    color: var(--ink);
     font-size: .85rem;
     text-transform: uppercase;
     letter-spacing: .15em;
@@ -99,31 +98,27 @@ html[data-theme="dark"] {
 
   .applications {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .75rem;
-    figure, .more-projects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .5rem;
+    figure {
+      container-type: inline-size;
       display: flex;
       flex-direction: column;
       align-items: center;
       margin: 0;
-      padding: .5rem;
-      gap: .5rem;
+      padding: .4rem;
+      gap: .35rem;
       border: 1px solid var(--rule);
       border-radius: 10px;
     }
-    figcaption, .more-projects {
+    figcaption {
+      margin-block: auto;
       color: var(--ink);
       text-align: center;
-      font-size: .95rem;
-      line-height: 1.3;
+      text-wrap: balance;
+      font-size: .875rem;
+      line-height: 1.2;
       font-weight: 500;
-    }
-    figcaption { margin-block: auto; }
-    .more-projects {
-      justify-content: center;
-      background: rgba(128, 128, 128, .05);
-      i { font-size: 1.35rem; }
-      &:hover, &:focus-visible { color: var(--link); border-color: currentColor; }
     }
     img, .research-demo {
       width: 100%;
@@ -137,6 +132,31 @@ html[data-theme="dark"] {
       img { width: 46.875%; object-fit: contain; }
     }
     .research-demo { aspect-ratio: 8 / 5; overflow: hidden; }
+    // Fit the original photos inside the same 8:5 area without cropping either robot.
+    figure > img {
+      width: auto;
+      max-width: 100%;
+      max-height: 62.5cqw;
+      margin-block: auto;
+    }
+    .space-exploration {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      justify-content: space-evenly;
+      img { width: 35%; }
+    }
+  }
+
+  .applications-more {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 0 .75rem .3rem;
+    color: var(--ink);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1;
+    &:hover, &:focus-visible { color: var(--link); }
   }
 
   .research-demo {
@@ -177,12 +197,11 @@ html[data-theme="dark"] {
   .research {
     grid-template-columns: minmax(0, 1fr);
     .research-figure { max-width: 440px; }
+    .research-applications { width: 100%; max-width: 480px; margin-inline: auto; }
     .applications-title { margin: .75rem 0; }
-    .applications {
-      gap: .5rem;
-      figure, .more-projects { padding: .4rem; gap: .35rem; }
-      figcaption, .more-projects { font-size: .875rem; }
-      @media (min-width: 560px) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
   }
+}
+
+@media (max-width: 389.98px) {
+  .research .applications { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

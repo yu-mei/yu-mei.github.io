@@ -1,31 +1,30 @@
 # Keep the most recent first. Mark homepage highlights with selected: true.
 - date: Nov. 2026
-  title: Michigan State University Dissertation Completion Fellowship
+  title: Dissertation Completion Fellowship
+  detail: MSU (1 of 32 university-wide recipients)
   selected: true
-  detail: One of 32 recipients university-wide
+  url: https://education.msu.edu/resources/academic-student-affairs/dissertation-completion-fellowships
 
 - date: May 2026
   title: 2025 ASME DSCD Best Joint Journal/Conference Paper Award on Mechatronics
   selected: true
-  detail: ASME Dynamic Systems and Control Division
   url: https://sites.gatech.edu/mechatronics/bestpaperawards/
 
 - date: Oct. 2025
-  title: ASME DSCD Rising Star
+  title: 2025 ASME DSCD Rising Star
   selected: true
-  detail: ASME Dynamic Systems and Control Division
   url: https://sites.gatech.edu/mechatronics/dscdrisingstars/
 
 - date: Oct. 2025
-  title: MECC Best Student Paper Finalist
+  title: Best Student Paper Finalist
+  detail: Modeling, Estimation and Control Conference (MECC)
   selected: true
-  detail: Modeling, Estimation and Control Conference
   url: https://mecc2025.a2c2.org/student-best-paper/
 
 - date: Jul. 2024
-  title: IEEE/ASME AIM Best Student Paper Award
+  title: Best Student Paper
+  detail: IEEE/ASME International Conference on Advanced Intelligent Mechatronics (AIM)
   selected: true
-  detail: IEEE/ASME International Conference on Advanced Intelligent Mechatronics
   url: https://smlab.msu.edu/news/yu-mei-received-aim-2025-best-student-paper-award/
 
 - date: 2023–2025
@@ -33,21 +32,21 @@
   detail: MECC 2025, AIM 2024, ACC 2023
 
 - date: Aug. 2021
-  title: Michigan State University Engineering Distinguished Scholar Fellowship
-  detail: One recipient per department
+  title: Engineering Distinguished Scholar Fellowship
+  detail: MSU (1 recipient per department)
+  selected: true
 
 - date: Jun. 2020
-  title: Southeast University Outstanding Graduate
-  detail: Top 3%
+  title: Outstanding Graduate of SEU (Top 3%)
+  selected: true
 
 - date: Jun. 2020
-  title: Southeast University Bosch Scholarship
-  detail: One of four recipients university-wide
+  title: Bosch Scholarship
+  detail: SEU (1 of 4 university-wide recipients)
 
 - date: Apr. 2019
-  title: Interdisciplinary Contest in Modeling (ICM) Meritorious Winner
-  detail: Top 5%
+  title: Meritorious Winner (Top 5%)
+  detail: Interdisciplinary Contest in Modeling (ICM)
 
 - date: 2017–2019
-  title: Southeast University Merit Student
-  detail: Top 10%
+  title: Merit Student of SEU (Top 10%)

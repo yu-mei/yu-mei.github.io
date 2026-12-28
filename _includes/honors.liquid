@@ -27,10 +27,6 @@
   .honors-list a {
     font-weight: 500;
   }
-  .honors-list .honors-detail {
-    display: block;
-    font-size: 0.92em;
-  }
   @media (max-width: 480px) {
     .honors-list li {
       grid-template-columns: 1fr;
@@ -49,10 +45,8 @@
           <a href="{{ honor.url | escape }}">{{ honor.title | escape }}</a>
         {%- else -%}
           <strong>{{ honor.title | escape }}</strong>
-        {%- endif %}
-        {% if honor.detail and include.selected != true %}
-          <span class="honors-detail">{{ honor.detail | escape }}</span>
-        {% endif %}
+        {%- endif -%}
+        {% if honor.detail %}, {{ honor.detail | escape }}{% endif %}
       </span>
     </li>
   {% endfor %}

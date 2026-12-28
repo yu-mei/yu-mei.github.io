@@ -12,7 +12,7 @@
       {% for paper in site.data.research_papers %}
         {% assign half_width = paper.box[2] | divided_by: 2.0 %}
         {% assign half_height = paper.box[3] | divided_by: 2.0 %}
-        <a href="{{ paper.url }}" title="{{ paper.title | escape }}"
+        <a href="{{ '/publications/' | relative_url }}#{{ paper.key }}" title="{{ paper.title | escape }}"
            {% if paper.label contains '(under review)' %}class="paper-under-review"{% endif %}
            aria-label="{{ paper.label | escape }} — {{ paper.title | escape }}"
            style="left: {{ paper.box[0] | minus: half_width | divided_by: 24.0 }}%;
@@ -22,23 +22,29 @@
     </div>
   </figure>
 
-  <h3 class="applications-title">Applications</h3>
-  <div class="applications">
-    <figure>
-      <figcaption>Healthcare</figcaption>
-      <div class="healthcare-images">
-        <img src="{{ '/assets/img/research/glove.jpg' | relative_url }}" alt="Soft robotic exoskeleton glove grasping a small football" width="900" height="1200" loading="lazy">
-        <img src="{{ '/assets/img/research/endoscope.webp' | relative_url }}" alt="Concept illustration of a flexible robotic endoscope entering the stomach through the esophagus" title="Robotic endoscopy · AI-generated concept illustration" width="1086" height="1448" loading="lazy">
-      </div>
-    </figure>
-    <figure>
-      <figcaption>Agriculture</figcaption>
-      {% include research_demo.liquid file="agriculture" alt="A soft robotic gripper opens and closes beside blueberry bushes during a field test" %}
-    </figure>
-    <figure>
-      <figcaption>Laboratory Automation</figcaption>
-      {% include research_demo.liquid file="laboratory" speed="6×" alt="A soft arm moves a test tube filled with blue liquid to a new position in a rack" %}
-    </figure>
+  <div class="research-applications">
+    <h3 class="applications-title">Applications</h3>
+    <div class="applications">
+      <figure>
+        <figcaption>Healthcare</figcaption>
+        <div class="healthcare-images">
+          <img src="{{ '/assets/img/research/glove.jpg' | relative_url }}" alt="Soft robotic exoskeleton glove grasping a small football" width="900" height="1200" loading="lazy">
+          <img src="{{ '/assets/img/research/endoscope.webp' | relative_url }}" alt="Concept illustration of a flexible robotic endoscope entering the stomach through the esophagus" title="Robotic endoscopy · AI-generated concept illustration" width="1086" height="1448" loading="lazy">
+        </div>
+      </figure>
+      <figure>
+        <figcaption>Agriculture</figcaption>
+        {% include research_demo.liquid file="agriculture" alt="A soft robotic gripper opens and closes beside blueberry bushes during a field test" %}
+      </figure>
+      <figure>
+        <figcaption>Laboratory Automation</figcaption>
+        {% include research_demo.liquid file="laboratory" speed="6×" alt="A soft arm moves a test tube filled with blue liquid to a new position in a rack" %}
+      </figure>
+      <a class="more-projects" href="{{ '/projects/' | relative_url }}">
+        <i class="fa-solid fa-ellipsis" aria-hidden="true"></i>
+        More projects
+      </a>
+    </div>
   </div>
   <script defer src="{{ '/assets/js/research.js' | relative_url | bust_file_cache }}"></script>
 </section>

@@ -51,9 +51,15 @@ document.addEventListener("DOMContentLoaded", function () {
   };
 
   const updateInputField = () => {
-    const hashValue = decodeURIComponent(window.location.hash.substring(1)); // Remove the '#' character
-    document.getElementById("bibsearch").value = hashValue;
-    filterItems(hashValue);
+    // A paper link should reveal the card, even if a previous search hid it.
+    clearTimeout(timeoutId);
+    const hashValue = decodeURIComponent(window.location.hash.substring(1));
+    const target = document.getElementById(hashValue);
+    const isPaper = target?.matches(".bibliography > li > .row");
+    const searchTerm = isPaper ? "" : hashValue;
+    document.getElementById("bibsearch").value = searchTerm;
+    filterItems(searchTerm);
+    if (isPaper) target.scrollIntoView();
   };
 
   // Sensitive search. Only start searching if there's been no input for 300 ms

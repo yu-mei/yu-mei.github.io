@@ -49,7 +49,7 @@ sponsors:
     size: 72
 ---
 
-I build robots that expand our ability to interact with and explore the physical world. I develop intelligent soft robots by solving fundamental challenges in sensing and control, with physics-based and learning-based methods. Working closely with researchers across disciplines, I translate these advances into robotic systems that address real-world problems.
+I build robots that help us explore and interact with the physical world. I combine physics and learning to advance sensing and control in soft robots. I collaborate across disciplines to translate these advances into real-world applications.
 {:.research-intro}
 
 I am a final-year Ph.D. candidate in Electrical and Computer Engineering at [Michigan State University](https://msu.edu/), advised by [Prof. Xiaobo Tan](https://www.egr.msu.edu/~xbtan/) in the [Smart Microsystems Lab](https://smlab.msu.edu/). I earned my B.E. in Robotics Engineering from [Southeast University](https://www.seu.edu.cn/english/) in 2020, where I worked with [Prof. Aiguo Song](https://scholar.google.com/citations?user=RjQ5TrEAAAAJ&hl=en).

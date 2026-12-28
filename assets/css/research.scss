@@ -21,14 +21,6 @@
   .research-figure {
     margin: 0 auto;
     max-width: 600px;
-    figcaption {
-      margin-top: .4rem;
-      color: var(--muted);
-      text-align: center;
-      font-size: .9rem;
-      font-weight: 400;
-    }
-    ol { padding: 0; margin: 0; list-style: none; }
   }
 
   // Keep links aligned with the reference labels as the figure scales.
@@ -43,33 +35,10 @@
       height: var(--h);
       transform: translate(-50%, -50%);
       border-radius: 3px;
-      color: transparent;
-      font-size: 0;
       &:hover, &:focus-visible {
         outline: 2px solid #21588e;
         background: rgba(38, 109, 187, .12);
       }
-    }
-  }
-
-  .research-papers {
-    display: inline-block;
-    summary {
-      cursor: pointer;
-      display: list-item;
-      color: var(--link);
-      font-weight: 700;
-    }
-    &[open] { display: block; margin: .4rem auto; }
-    &:not([open]) ol { display: none; }
-    ol { text-align: left; margin-top: .6rem; }
-    a {
-      display: grid;
-      grid-template-columns: 6.8rem 1fr;
-      padding: .5rem 0;
-      border-top: 1px solid var(--rule);
-      color: var(--link);
-      strong { font-weight: 500; color: var(--ink); }
     }
   }
 
@@ -157,7 +126,6 @@
 
 @media (max-width: 610px) {
   .research {
-    .research-papers { display: block; margin: .3rem auto; }
     .applications {
       display: block;
       max-width: 440px;

@@ -1,20 +1,6 @@
 <section class="research" aria-labelledby="research">
   <link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url }}">
   <h2 id="research" class="research-heading">Research Directions</h2>
-  {% capture references %}
-    <ol>
-      {% for paper in site.data.research_papers %}
-        {% comment %}Convert the 2400 px figure coordinates to percentages before CSS minification.{% endcomment %}
-        <li>
-          <a href="{{ paper.url }}" title="{{ paper.title | escape }}"
-             style="--x: {{ paper.box[0] | divided_by: 24.0 }}%; --y: {{ paper.box[1] | divided_by: 24.0 }}%;
-                    --w: {{ paper.box[2] | divided_by: 24.0 }}%; --h: {{ paper.box[3] | divided_by: 24.0 }}%;">
-            <strong>{{ paper.label }}</strong> <span>{{ paper.title | escape }}</span>
-          </a>
-        </li>
-      {% endfor %}
-    </ol>
-  {% endcapture %}
   <figure class="research-figure">
     <div class="research-map">
       <img
@@ -22,14 +8,14 @@
         alt="Embodied sensorimotor intelligence. The body creates motion and contact, the senses provide feedback, and the brain sends control signals back to the body."
         width="2400" height="2400"
       >
-      {{ references }}
+      {% comment %}Convert the 2400 px figure coordinates to percentages before CSS minification.{% endcomment %}
+      {% for paper in site.data.research_papers %}
+        <a href="{{ paper.url }}" title="{{ paper.title | escape }}"
+           aria-label="{{ paper.label | escape }} — {{ paper.title | escape }}"
+           style="--x: {{ paper.box[0] | divided_by: 24.0 }}%; --y: {{ paper.box[1] | divided_by: 24.0 }}%;
+                  --w: {{ paper.box[2] | divided_by: 24.0 }}%; --h: {{ paper.box[3] | divided_by: 24.0 }}%;"></a>
+      {% endfor %}
     </div>
-    <figcaption>
-      <details class="research-papers">
-        <summary><strong class="font-weight-bold">All {{ site.data.research_papers.size }} papers</strong></summary>
-        {{ references }}
-      </details>
-    </figcaption>
   </figure>
 
   <h3 class="applications-title">Applications</h3>

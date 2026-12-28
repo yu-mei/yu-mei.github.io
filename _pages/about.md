@@ -12,6 +12,10 @@ profile:
     <p>meiyu1 (at) msu (dot) edu</p>
     <p>Michigan State University</p>
     <p>East Lansing, MI, 48823, USA</p>
+  intro:
+    - I build robots that help us explore and interact with the physical world.
+    - I combine physics and learning to advance sensing and control in soft robots.
+    - I collaborate across disciplines to translate these advances into real-world applications.
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
 selected_projects: false # includes selected project cards (projects in _projects/ with selected: true)
@@ -54,11 +58,6 @@ sponsors:
     url: https://corporate.ford.com/
     size: 72
 ---
-
-<span>I build robots that help us explore and interact with the physical world.</span>
-<span>I combine physics and learning to advance sensing and control in soft robots.</span>
-<span>I collaborate across disciplines to translate these advances into real-world applications.</span>
-{:.research-intro}
 
 I am a final-year Ph.D. candidate in Electrical and Computer Engineering at [Michigan State University](https://msu.edu/), advised by [Prof. Xiaobo Tan](https://www.egr.msu.edu/~xbtan/) in the [Smart Microsystems Lab](https://smlab.msu.edu/). I earned my B.E. in Robotics Engineering from [Southeast University](https://www.seu.edu.cn/english/) in 2020, where I worked with [Prof. Aiguo Song](https://scholar.google.com/citations?user=RjQ5TrEAAAAJ&hl=en).
 

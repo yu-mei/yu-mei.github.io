@@ -36,6 +36,13 @@ layout: default
         {% if page.profile.more_info %}
           <div class="more-info">{{ page.profile.more_info }}</div>
         {% endif %}
+        {% if page.profile.intro %}
+          <p class="research-intro">
+            {% for sentence in page.profile.intro %}
+              <span>{{ sentence | escape }}</span>
+            {% endfor %}
+          </p>
+        {% endif %}
       </div>
     {% endif %}
 

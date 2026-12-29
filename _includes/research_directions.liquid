@@ -22,7 +22,8 @@
                   top: {{ paper.box[1] | minus: half_height | divided_by: 24.0 }}%;
                   width: {{ paper.box[2] | divided_by: 24.0 }}%; height: {{ paper.box[3] | divided_by: 24.0 }}%;">
           {% if paper.live_label %}
-            <span class="map-label" aria-hidden="true">
+            <span class="map-label" aria-hidden="true"
+                  {% if paper.label_background %}style="background-color: {{ paper.label_background | escape }}"{% endif %}>
               <u>{{ paper.label | split: ' (' | first | escape }}</u>
               {% if paper.submitted_to %}<small>[under review]</small>{% endif %}
             </span>

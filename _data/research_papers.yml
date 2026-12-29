@@ -10,8 +10,10 @@
 - label: "TMech ’24"
   key: qi2024design
   box: [588, 1072, 320, 76]
-- label: "LDSC ’23"
+- label: "L-DSC ’23"
   key: fairchild2023semi
+  live_label: true
+  label_background: "#f5f6fa"
   box: [588, 1150, 284, 76]
 - label: "TIM ’26"
   key: peng2026novel

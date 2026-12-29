@@ -1,4 +1,5 @@
-# References printed on Research_Directions.png, in diagram order.
+# Keep references in their research areas. Within each group, list first-author
+# work first, then the other papers newest to oldest, reading down or across.
 # Each box is [center x, center y, width, height] on the original 2400 px square.
 # Include paper awards and finalist selections, labeling finalists explicitly.
 - label: "JDSMC ’26"
@@ -27,16 +28,20 @@
     - 2025 Best Mechatronics Paper Award
     - Best Student Paper Award at AIM 2024
   box: [1208, 902, 304, 90]
-- label: "RA-L ’24"
-  key: wang2024mechanical
-  box: [786, 1342, 260, 66]
-- label: "TMech ’26"
-  key: mei2026bipolar
-  box: [786, 1410, 306, 66]
+# Render the Body–Brain labels as text so their order can differ from the PNG.
 - label: "T-RO ’26 (under review)"
   submitted_to: IEEE Transactions on Robotics
   key: mei2026efficient
-  box: [786, 1506, 332, 122]
+  live_label: true
+  box: [786, 1371, 332, 122]
+- label: "TMech ’26"
+  key: mei2026bipolar
+  live_label: true
+  box: [786, 1466, 306, 66]
+- label: "RA-L ’24"
+  key: wang2024mechanical
+  live_label: true
+  box: [786, 1534, 260, 66]
 - label: "MECC ’25"
   key: mei2025euler
   awards:

@@ -15,12 +15,18 @@
         {% assign half_width = paper.box[2] | divided_by: 2.0 %}
         {% assign half_height = paper.box[3] | divided_by: 2.0 %}
         <a href="{{ '/publications/' | relative_url }}#{{ paper.key }}"
-           {% if paper.submitted_to %}class="paper-under-review"{% endif %}
+           {% if paper.live_label %}class="paper-with-label"{% endif %}
            aria-label="{{ paper.label | escape }} — {{ paper_preview.title | escape }}"
            aria-describedby="preview-{{ paper.key }}"
            style="left: {{ paper.box[0] | minus: half_width | divided_by: 24.0 }}%;
                   top: {{ paper.box[1] | minus: half_height | divided_by: 24.0 }}%;
                   width: {{ paper.box[2] | divided_by: 24.0 }}%; height: {{ paper.box[3] | divided_by: 24.0 }}%;">
+          {% if paper.live_label %}
+            <span class="map-label" aria-hidden="true">
+              <u>{{ paper.label | split: ' (' | first | escape }}</u>
+              {% if paper.submitted_to %}<small>[under review]</small>{% endif %}
+            </span>
+          {% endif %}
           <span class="paper-preview" id="preview-{{ paper.key }}" role="tooltip" hidden>
             <span class="paper-venue">
               <span>{{ paper.submitted_to | default: paper_preview.venue | escape }}</span>

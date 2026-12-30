@@ -171,8 +171,9 @@ html[data-theme="dark"] {
   clear: both;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 1.25rem;
+  // The Applications column also hosts publication previews on hover and focus.
+  grid-template-columns: minmax(0, 1fr) minmax(19rem, 40%);
+  column-gap: .75rem;
   align-items: center;
   --ink: var(--global-text-color);
   --link: var(--global-theme-color);
@@ -185,9 +186,10 @@ html[data-theme="dark"] {
   }
 
   .research-figure {
-    margin: 0 auto;
+    justify-self: center;
+    margin: 0;
     width: 100%;
-    max-width: 500px;
+    max-width: 560px;
 
     figcaption {
       margin-top: .625rem;
@@ -253,7 +255,7 @@ html[data-theme="dark"] {
     // Keep every reference clickable when a preview overlaps nearby labels.
     pointer-events: none;
     width: min(22rem, 96cqw);
-    padding: .8rem 1rem;
+    padding: .8rem .75rem;
     background: var(--global-card-bg-color);
     color: var(--ink);
     border: 1px solid var(--rule);
@@ -321,7 +323,7 @@ html[data-theme="dark"] {
       font-weight: 600;
     }
     @media (min-width: 768px) and (min-height: 600px) {
-      padding: 1.1rem 1.25rem;
+      padding-block: 1rem;
       font-size: .95rem;
       .paper-venue { font-size: 1rem; }
       .paper-meta { font-size: .875rem; }
@@ -362,14 +364,16 @@ html[data-theme="dark"] {
       border-radius: 10px;
     }
     figcaption {
-      margin-block: auto;
       color: var(--ink);
       text-align: center;
       text-wrap: balance;
       font-size: .875rem;
       line-height: 1.2;
       font-weight: 500;
+      // Wrap the longer names consistently in narrow cards.
+      @container (max-width: 10.25rem) { max-width: 15ch; }
     }
+    figure > img, .healthcare-images, .research-demo { margin-block: auto; }
     img, .research-demo {
       width: 100%;
       height: auto;
@@ -387,7 +391,6 @@ html[data-theme="dark"] {
       width: auto;
       max-width: 100%;
       max-height: 62.5cqw;
-      margin-block: auto;
     }
   }
 
@@ -439,9 +442,13 @@ html[data-theme="dark"] {
 @media (max-width: 767.98px) {
   .research {
     grid-template-columns: minmax(0, 1fr);
-    .research-figure { max-width: 440px; }
-    .research-applications { width: 100%; max-width: 480px; margin-inline: auto; }
+    // Use some of the page gutters for the diagram's outer arrows on phones.
+    .research-figure { width: calc(100% + 20px); }
+    .research-applications { width: 100%; max-width: 560px; margin-inline: auto; }
     .applications-title { margin: .75rem 0; }
+    @media (min-width: 480px) {
+      .applications { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
   }
 }
 

@@ -1,7 +1,15 @@
 $(document).ready(function () {
+  // The homepage abstract buttons are anchors without an href.
+  $(".home-highlights a.abstract[role='button']").attr({ tabindex: 0, "aria-expanded": "false" }).on("keydown", function (event) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      this.click();
+    }
+  });
   // add toggle functionality to abstract, award and bibtex buttons
   $("a.abstract").click(function () {
-    $(this).parent().parent().find(".abstract.hidden").toggleClass("open");
+    const detail = $(this).parent().parent().find(".abstract.hidden").toggleClass("open");
+    $(this).attr("aria-expanded", detail.hasClass("open"));
     $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
     $(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open");
   });

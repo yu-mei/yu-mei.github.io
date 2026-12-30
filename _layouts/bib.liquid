@@ -11,6 +11,7 @@
           {%- endif -%}
           <abbr
             class="badge rounded w-100"
+            data-venue="{{ entry.abbr | escape }}"
             {% if venue_style %}
               {{ venue_style }}
             {% endif -%}

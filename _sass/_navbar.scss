@@ -5,10 +5,11 @@
 @use "variables" as v;
 
 .navbar {
+  --global-text-color: var(--theme-text);
   box-shadow: none;
-  border-bottom: 1px solid var(--global-divider-color);
+  border-bottom: 1px solid var(--theme-border);
   background-color: var(--global-bg-color);
-  opacity: 0.95;
+  font-weight: 400;
 }
 
 .navbar .dropdown-menu,
@@ -69,7 +70,7 @@
 
   .navbar-nav .nav-item.active > .nav-link {
     background-color: inherit;
-    font-weight: bolder;
+    font-weight: 500;
     color: var(--global-theme-color);
 
     &:hover {
@@ -159,16 +160,78 @@
   padding: 0;
   border: 0;
   background-color: inherit;
-  color: var(--global-text-color);
-  /* Fix footprint to prevent navbar shifting when icon changes */
+  color: var(--theme-heading);
+  border-radius: 6px;
   width: 2rem;
   height: 2rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  &:hover {
+  &:hover, &[aria-expanded="true"] {
     color: var(--global-hover-color);
+    background-color: var(--theme-tint);
+  }
+}
+
+#navbar :focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 2px;
+}
+
+#theme-menu {
+  position: fixed;
+  z-index: 1;
+  width: min(174px, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  padding: 5px;
+  background: var(--global-card-bg-color);
+  border: 1px solid var(--theme-border);
+  border-radius: 9px;
+  box-shadow: 0 4px 16px rgb(16 36 44 / 10%);
+
+  button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--theme-text);
+    font: 400 .9rem/1.4 Roboto, sans-serif;
+
+    &::before {
+      content: "";
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--swatch);
+      box-shadow: 0 0 0 1px var(--theme-border);
+    }
+    &[data-choice="pine"] { --swatch: #174e45; }
+    &[data-choice="slate"] { --swatch: #234566; }
+    &[data-choice="dark"] { --swatch: #252a31; }
+
+    i { margin-left: auto; font-size: .75rem; visibility: hidden; }
+    &[aria-checked="true"] {
+      color: var(--global-theme-color);
+      background-color: var(--theme-tint);
+      font-weight: 500;
+      i { visibility: visible; }
+    }
+    &:hover { background-color: var(--theme-hover-bg); }
+  }
+}
+
+@media (max-width: 991.98px) {
+  // The fixed footer otherwise covers the last menu item on short screens.
+  #navbar.fixed-top { z-index: 1031; }
+  #navbarNav.show {
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
   }
 }
 

@@ -126,13 +126,21 @@
             </li>
           {% endif %}
           {% if site.enable_darkmode %}
-            <!-- Toogle theme mode -->
             <li class="toggle-container">
-              <button id="light-toggle" title="Change theme">
-                <i class="fa-half-sun-moon" id="light-toggle-system"></i>
-                <i class="fa-solid fa-moon" id="light-toggle-dark"></i>
-                <i class="fa-solid fa-sun" id="light-toggle-light"></i>
+              <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"
+                      aria-haspopup="menu" aria-controls="theme-menu" aria-expanded="false">
+                <i class="fa-solid fa-gear" aria-hidden="true"></i>
               </button>
+              <div id="theme-menu" role="menu" aria-label="Color theme" hidden>
+                {% assign themes = 'Pine Green,Slate Blue,Dark' | split: ',' %}
+                {% for theme in themes %}
+                  <button type="button" role="menuitemradio" tabindex="-1" aria-checked="false"
+                          data-choice="{{ theme | split: ' ' | first | downcase }}">
+                    {{ theme }}
+                    <i class="fa-solid fa-check" aria-hidden="true"></i>
+                  </button>
+                {% endfor %}
+              </div>
             </li>
           {% endif %}
         </ul>

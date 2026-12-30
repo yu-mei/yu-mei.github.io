@@ -107,33 +107,7 @@ layout: default
 
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}
-      <style>
-        .news-link {
-          text-decoration: none;
-          color: inherit;
-          font-size: 2.0em;
-          margin-right: 10px;
-        }
-        .news-link:hover {
-          text-decoration: underline;
-        }
-        .news-divider {
-          flex-grow: 1;
-          height: 1px;
-          background-color: #ccc;
-        }
-
-        .news table.table td,
-        .news table.table th {
-          padding-top: 0.5rem;
-          padding-bottom: 0.5rem;
-          line-height: 1.2;
-        }
-        .news td p { margin: 0; }
-      </style>
-
-      <!-- Fancy Divider with Clickable News -->
-      <div style="display: flex; align-items: center; margin: 20px 0 10px;">
+      <div class="home-heading">
         <a href="{{ '/news/' | relative_url }}" class="news-link">News</a>
         <div class="news-divider"></div>
       </div>
@@ -152,26 +126,7 @@ layout: default
 
     <!-- Selected papers -->
     {% if page.selected_papers %}
-      <style>
-        .selected-link {
-          text-decoration: none;
-          color: inherit;
-          font-size: 2.0em;
-          font-weight: 400; /* match News/Publications link weight (base body weight is 300) */
-          margin-right: 10px;
-        }
-        .selected-link:hover {
-          text-decoration: underline;
-        }
-        .selected-divider {
-          flex-grow: 1;
-          height: 1px;
-          background-color: #ccc; /* or var(--global-divider-color) */
-        }
-      </style>
-
-      <!-- Fancy Divider with Clickable Selected Publications -->
-      <div style="display: flex; align-items: center; margin: 30px 0 10px;">
+      <div class="home-heading">
         <a href="{{ '/publications/' | relative_url }}" class="selected-link">Selected Publications</a>
         <div class="selected-divider"></div>
       </div>
@@ -183,26 +138,7 @@ layout: default
 
     <!-- Selected projects -->
     {% if page.selected_projects %}
-      <style>
-        .selected-link {
-          text-decoration: none;
-          color: inherit;
-          font-size: 2.0em;
-          font-weight: 400; /* match News/Publications link weight (base body weight is 300) */
-          margin-right: 10px;
-        }
-        .selected-link:hover {
-          text-decoration: underline;
-        }
-        .selected-divider {
-          flex-grow: 1;
-          height: 1px;
-          background-color: #ccc; /* or var(--global-divider-color) */
-        }
-      </style>
-
-      <!-- Fancy Divider with Clickable Selected Projects -->
-      <div style="display: flex; align-items: center; margin: 30px 0 10px;">
+      <div class="home-heading">
         <a href="{{ '/projects/' | relative_url }}" class="selected-link">Selected Technical Projects</a>
         <div class="selected-divider"></div>
       </div>
@@ -214,7 +150,7 @@ layout: default
 
     <!-- Selected Honors -->
     <section aria-labelledby="selected-honors">
-      <div style="display: flex; align-items: center; margin: 30px 0 10px;">
+      <div class="home-heading">
         <a id="selected-honors" href="{{ '/honors/' | relative_url }}" class="selected-link">Selected Honors</a>
         <div class="selected-divider"></div>
       </div>
@@ -224,11 +160,6 @@ layout: default
     <!-- Sponsors -->
     {% if page.sponsors and page.sponsors.size > 0 %}
       <style>
-        /* same heading look as the other sections (redefined here so the block is self-contained) */
-        .selected-link { text-decoration: none; color: inherit; font-size: 2.0em; font-weight: 400; margin-right: 10px; }
-        .selected-link:hover { text-decoration: underline; }
-        .selected-divider { flex-grow: 1; height: 1px; background-color: #ccc; }
-
         .sponsors-row {
           display: grid;
           grid-auto-flow: column;
@@ -252,8 +183,7 @@ layout: default
         }
       </style>
 
-      <!-- Fancy Divider (non-clickable title, matches Selected Projects) -->
-      <div style="display: flex; align-items: center; margin: 30px 0 10px;">
+      <div class="home-heading">
         <span class="selected-link">Sponsors</span>
         <div class="selected-divider"></div>
       </div>

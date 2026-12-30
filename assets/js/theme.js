@@ -1,31 +1,37 @@
-// Has to be in the head tag, otherwise a flicker effect will occur.
+// Run synchronously in the head. The existing integrations still use light/dark.
+const themeRoot = document.documentElement;
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 
-// Toggle through light, dark, and system theme settings.
-let toggleThemeSetting = () => {
-  let themeSetting = determineThemeSetting();
-  if (themeSetting == "system") {
-    setThemeSetting("light");
-  } else if (themeSetting == "light") {
-    setThemeSetting("dark");
-  } else {
-    setThemeSetting("system");
-  }
+let determineThemeSetting = () => themeRoot.dataset.themeSetting || "light";
+let determineComputedTheme = () => {
+  const setting = determineThemeSetting();
+  return setting === "system" ? (systemDark.matches ? "dark" : "light") : setting;
 };
 
-// Change the theme setting and apply the theme.
-let setThemeSetting = (themeSetting) => {
-  localStorage.setItem("theme", themeSetting);
-
-  document.documentElement.setAttribute("data-theme-setting", themeSetting);
-
+let setThemeSetting = (setting, palette = themeRoot.dataset.palette) => {
+  themeRoot.dataset.themeSetting = setting;
+  themeRoot.setAttribute("data-palette", palette);
+  try {
+    localStorage.setItem("theme", setting);
+    localStorage.setItem("light-palette", palette);
+  } catch {
+    // The current page still works when browser storage is disabled.
+  }
   applyTheme();
 };
 
+function updateThemeCheck() {
+  const choice = themeRoot.dataset.theme === "dark" ? "dark" : themeRoot.dataset.palette;
+  document.querySelectorAll("#theme-menu [data-choice]").forEach((item) => {
+    item.setAttribute("aria-checked", item.dataset.choice === choice);
+  });
+}
+
 // Apply the computed dark or light theme to the website.
 let applyTheme = () => {
-  let theme = determineComputedTheme();
-
-  transTheme();
+  const theme = determineComputedTheme();
+  themeRoot.dataset.theme = theme;
+  updateThemeCheck();
   setHighlight(theme);
   setGiscusTheme(theme);
   setSearchTheme(theme);
@@ -55,8 +61,6 @@ let applyTheme = () => {
   if (typeof vegaEmbed !== "undefined") {
     setVegaLiteTheme(theme);
   }
-
-  document.documentElement.setAttribute("data-theme", theme);
 
   // Add class to tables.
   let tables = document.getElementsByTagName("table");
@@ -245,61 +249,96 @@ let setSearchTheme = (theme) => {
   }
 };
 
-let transTheme = () => {
-  document.documentElement.classList.add("transition");
-  window.setTimeout(() => {
-    document.documentElement.classList.remove("transition");
-  }, 500);
-};
+function initThemeMenu() {
+  const toggle = document.getElementById("light-toggle");
+  const menu = document.getElementById("theme-menu");
+  if (!toggle || !menu) return;
 
-// Determine the expected state of the theme toggle, which can be "dark", "light", or
-// "system". Default is "system".
-let determineThemeSetting = () => {
-  let themeSetting = localStorage.getItem("theme");
-  if (themeSetting != "dark" && themeSetting != "light" && themeSetting != "system") {
-    // themeSetting = "system";
-    themeSetting = "light";
-    localStorage.setItem("theme", "light");
+  const items = Array.from(menu.querySelectorAll("[data-choice]"));
+  updateThemeCheck();
+
+  function closeMenu(returnFocus = false) {
+    menu.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+    if (returnFocus) toggle.focus();
   }
-  return themeSetting;
-};
 
-// Determine the computed theme, which can be "dark" or "light". If the theme setting is
-// "system", the computed theme is determined based on the user's system preference.
-let determineComputedTheme = () => {
-  let themeSetting = determineThemeSetting();
-  if (themeSetting == "system") {
-    const userPref = window.matchMedia;
-    if (userPref && userPref("(prefers-color-scheme: dark)").matches) {
-      return "dark";
-    } else {
-      return "light";
+  function openMenu() {
+    const rect = toggle.getBoundingClientRect();
+    menu.hidden = false;
+    toggle.setAttribute("aria-expanded", "true");
+    // Open above the gear if the expanded mobile navigation leaves too little room.
+    const top = rect.bottom + 8;
+    const above = rect.top - menu.offsetHeight - 8;
+    menu.style.top = (top + menu.offsetHeight <= window.innerHeight - 8 ? top : Math.max(8, above)) + "px";
+    menu.style.right = Math.max(8, window.innerWidth - rect.right) + "px";
+    menu.querySelector('[aria-checked="true"]').focus({ preventScroll: true });
+  }
+
+  toggle.addEventListener("click", () => menu.hidden ? openMenu() : closeMenu());
+  toggle.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      openMenu();
     }
-  } else {
-    return themeSetting;
+  });
+
+  menu.addEventListener("click", (event) => {
+    const item = event.target.closest("[data-choice]");
+    if (!item) return;
+    const choice = item.dataset.choice;
+    if (choice === "dark") setThemeSetting("dark");
+    else setThemeSetting("light", choice);
+    closeMenu(true);
+  });
+
+  menu.addEventListener("keydown", (event) => {
+    if (event.key === "Tab") {
+      closeMenu(true);
+      return;
+    }
+    const current = items.indexOf(document.activeElement);
+    const next = {
+      ArrowDown: (current + 1) % items.length,
+      ArrowUp: (current + items.length - 1) % items.length,
+      Home: 0,
+      End: items.length - 1,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    items[next].focus();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !menu.hidden) closeMenu(true);
+  });
+  function closeOutside(event) {
+    if (!menu.hidden && !toggle.parentElement.contains(event.target)) closeMenu();
   }
-};
+  document.addEventListener("click", closeOutside);
+  document.addEventListener("focusin", closeOutside);
+  window.addEventListener("resize", () => {
+    if (!menu.hidden) closeMenu(true);
+  });
+}
 
 let initTheme = () => {
-  // Force light every time the site loads
-  setThemeSetting("light");           // applies immediately
-  localStorage.setItem("theme", "light"); // optional: overwrite saved choice
-
-  // Add event listener to the theme toggle button.
-  document.addEventListener("DOMContentLoaded", function () {
-    const mode_toggle = document.getElementById("light-toggle");
-
-    mode_toggle.addEventListener("click", function () {
-      toggleThemeSetting();
-    });
-  });
-
-  // Add event listener to the system theme preference change.
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
-    applyTheme();
+  let setting, palette;
+  try {
+    setting = localStorage.getItem("theme");
+    palette = localStorage.getItem("light-palette");
+  } catch {
+    // First visit or blocked storage. Pine Green is the default.
+  }
+  // Use the literal attribute name so PurgeCSS keeps the alternate palette.
+  themeRoot.setAttribute("data-palette", palette === "slate" ? "slate" : "pine");
+  themeRoot.dataset.themeSetting = ["dark", "system"].includes(setting) ? setting : "light";
+  applyTheme();
+  document.addEventListener("DOMContentLoaded", initThemeMenu);
+  systemDark.addEventListener("change", () => {
+    if (determineThemeSetting() === "system") applyTheme();
   });
 };
-
 
 // Get the appropriate background color for Google Calendar based on current theme
 let getCalendarBgColor = () => {

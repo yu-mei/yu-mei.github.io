@@ -254,8 +254,8 @@
   }
 }
 
-// Both light palettes share the Spartan green masthead, including without JS.
-html:not([data-theme="dark"]) #navbar {
+// Green is the fallback before theme initialization and when JS is disabled.
+html:not([data-theme="dark"]):not([data-palette="slate"]) #navbar {
   --global-text-color: white;
   background-color: v.$green-color-spartan;
   border-color: v.$green-color-spartan;

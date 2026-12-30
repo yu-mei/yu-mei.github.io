@@ -6,7 +6,9 @@ footer.fixed-bottom {
   background-color: var(--global-footer-bg-color);
   border-top: 1px solid var(--global-divider-color);
   font-size: 0.75rem;
-  @media (min-width: 576px) { font-size: .8125rem; }
+  @media (min-width: 576px) {
+    html:not([data-palette="slate"][data-theme="light"]) & { font-size: .8125rem; }
+  }
 
   .container {
     color: var(--global-footer-text-color);

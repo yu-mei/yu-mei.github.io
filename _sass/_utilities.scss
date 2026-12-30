@@ -76,8 +76,8 @@ progress {
   /* Get rid of the default border in Firefox/Opera. */
   border: none;
 
-  /* Progress bar container for Firefox/IE10  */
-  background-color: transparent;
+  /* Keep the track in sync with the page when the navbar changes color. */
+  background-color: var(--global-bg-color);
 
   /* Progress bar value for IE10  */
   color: var(--global-theme-color);

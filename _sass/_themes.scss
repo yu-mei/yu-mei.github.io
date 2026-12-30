@@ -83,12 +83,17 @@ html[data-palette="slate"] {
   --theme-target-bg: #e4f1ff;
 }
 
+// Blue and Dark use their page background and link colors in the footer.
+html[data-palette="slate"],
 html[data-theme="dark"] {
-  color-scheme: dark;
   --global-footer-bg-color: var(--global-bg-color);
   --global-footer-text-color: var(--theme-secondary);
   --global-footer-link-color: var(--global-theme-color);
   --bar-accent: var(--global-hover-color);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
   --global-bg-color: #{v.$grey-color-dark};
   --global-code-bg-color: #{v.$code-bg-color-dark};
   --global-text-color: #{v.$grey-color-light};

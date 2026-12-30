@@ -253,3 +253,51 @@
     color: var(--global-hover-color);
   }
 }
+
+// Green mode uses the same high-contrast masthead on every page.
+html[data-palette="pine"][data-theme="light"] #navbar {
+  --global-text-color: white;
+  --nav-accent: #98edbd;
+  background-color: v.$green-color-spartan;
+  border-color: v.$green-color-spartan;
+
+  .nav-item > .nav-link,
+  .navbar-brand, .navbar-brand a, .navbar-brand i::before,
+  #light-toggle {
+    color: white;
+  }
+  .nav-item > .nav-link {
+    position: relative;
+    &::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: .5rem;
+      right: .5rem;
+      height: 3px;
+      background: var(--nav-accent);
+      transform: scaleX(0);
+    }
+  }
+  .nav-item.active > .nav-link::before,
+  .nav-link:is(:hover, :focus-visible)::before { transform: scaleX(1); }
+  .navbar-brand:is(:hover, :focus-visible),
+  .navbar-brand a:is(:hover, :focus-visible) i::before,
+  .nav-item > .nav-link:is(:hover, :focus-visible),
+  #light-toggle:is(:hover, :focus-visible, [aria-expanded="true"]) {
+    --global-text-color: var(--nav-accent);
+    color: var(--nav-accent);
+  }
+  #light-toggle:is(:hover, [aria-expanded="true"]) { background: rgb(255 255 255 / 10%); }
+  :focus-visible { outline-color: var(--nav-accent); }
+  #theme-menu, .dropdown-menu {
+    --global-text-color: var(--theme-text);
+    :focus-visible { outline-color: var(--global-theme-color); }
+  }
+  @media (max-width: 991.98px) {
+    .nav-item > .nav-link {
+      padding-inline: .75rem;
+      &::before { inset: .5rem 0 .5rem auto; height: auto; width: 3px; }
+    }
+  }
+}

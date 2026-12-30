@@ -48,6 +48,14 @@ body {
   a:hover { color: var(--global-hover-color); text-underline-offset: .16em; }
 }
 
+// On white, put the lighter green behind the link to preserve text contrast.
+html[data-palette="pine"][data-theme="light"] {
+  :is(.home-bio, .home-heading, .news, .honors-list, .research-figure figcaption) a:not(.award-link):is(:hover, :focus-visible) {
+    background-color: var(--theme-hover-bg);
+    color: var(--global-hover-color);
+  }
+}
+
 // Keep the entire biography beside the floated profile, including the last lines.
 .home-bio {
   display: flow-root;

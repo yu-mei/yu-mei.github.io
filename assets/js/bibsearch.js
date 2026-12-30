@@ -1,76 +1,73 @@
 import { highlightSearchTerm } from "./highlight-search-term.js";
 
-document.addEventListener("DOMContentLoaded", function () {
-  // actual bibsearch logic
-  const filterItems = (searchTerm) => {
-    document.querySelectorAll(".bibliography, .unloaded").forEach((element) => element.classList.remove("unloaded"));
+const filters = document.getElementById("publication-filters");
+const search = document.getElementById("bibsearch");
+const groups = document.querySelectorAll("#publication-list [data-venue-group]");
+const empty = filters.querySelector(".publication-empty");
+const paperSelector = "#publication-list ol.bibliography > li";
 
-    // highlight-search-term
-    if (CSS.highlights) {
-      const nonMatchingElements = highlightSearchTerm({ search: searchTerm, selector: ".bibliography > li" });
-      if (nonMatchingElements == null) {
-        return;
+function filterPapers() {
+  const term = search.value.trim().toLowerCase();
+  const area = filters.elements.area.value;
+  const venue = filters.elements.venue.value;
+  const excluded = CSS.highlights && new Set(highlightSearchTerm({ search: term, selector: paperSelector }));
+
+  let total = 0;
+  let visible = 0;
+  for (const group of groups) {
+    const type = group.dataset.venueGroup;
+    let count = 0;
+    for (const list of group.querySelectorAll("ol.bibliography")) {
+      let yearCount = 0;
+      for (const paper of list.children) {
+        const areas = paper.querySelector(".row").dataset.areas.split(" ");
+        const matches = excluded ? !excluded.has(paper) : paper.textContent.toLowerCase().includes(term);
+        paper.hidden = !matches || (area !== "all" && !areas.includes(area));
+        if (!paper.hidden) yearCount++;
       }
-      nonMatchingElements.forEach((element) => {
-        element.classList.add("unloaded");
-      });
-    } else {
-      // Simply add unloaded class to all non-matching items if Browser does not support CSS highlights
-      document.querySelectorAll(".bibliography > li").forEach((element, index) => {
-        const text = element.innerText.toLowerCase();
-        if (text.indexOf(searchTerm) == -1) {
-          element.classList.add("unloaded");
-        }
-      });
+      // Scholar renders each year heading immediately before its list.
+      list.previousElementSibling.hidden = list.hidden = yearCount === 0;
+      count += yearCount;
     }
+    // Count both venues even when only one is displayed.
+    filters.querySelector(`[data-count="${type}"]`).textContent = count;
+    group.hidden = !count || (venue !== "all" && venue !== type);
+    if (!group.hidden) visible += count;
+    total += count;
+  }
+  filters.querySelector('[data-count="all"]').textContent = total;
+  filters.querySelector('[role="status"]').textContent = `${visible} ${visible === 1 ? "paper" : "papers"} shown`;
+  empty.hidden = visible !== 0;
+  window.initializeProgressElement?.();
+}
 
-    document.querySelectorAll("h2.bibliography").forEach(function (element) {
-      let iterator = element.nextElementSibling; // get next sibling element after h2, which can be h3 or ol
-      let hideFirstGroupingElement = true;
-      // iterate until next group element (h2), which is already selected by the querySelectorAll(-).forEach(-)
-      while (iterator && iterator.tagName !== "H2") {
-        if (iterator.tagName === "OL") {
-          const ol = iterator;
-          const unloadedSiblings = ol.querySelectorAll(":scope > li.unloaded");
-          const totalSiblings = ol.querySelectorAll(":scope > li");
+function readHash() {
+  filters.reset();
+  let hash = location.hash.slice(1);
+  try {
+    hash = decodeURIComponent(hash);
+  } catch {
+    // A literal percent sign in a search need not be a URL escape.
+  }
+  const target = document.getElementById(hash);
+  // Direct paper links take priority over filters. Other hashes can be search terms.
+  if (hash && !target) search.value = hash;
+  filterPapers();
+  if (target?.matches(".bibliography > li > .row")) target.scrollIntoView();
+}
 
-          if (unloadedSiblings.length === totalSiblings.length) {
-            ol.previousElementSibling.classList.add("unloaded"); // Add the '.unloaded' class to the previous grouping element (e.g. year)
-            ol.classList.add("unloaded"); // Add the '.unloaded' class to the OL itself
-          } else {
-            hideFirstGroupingElement = false; // there is at least some visible entry, don't hide the first grouping element
-          }
-        }
-        iterator = iterator.nextElementSibling;
-      }
-      // Add unloaded class to first grouping element (e.g. year) if no item left in this group
-      if (hideFirstGroupingElement) {
-        element.classList.add("unloaded");
-      }
-    });
-  };
+function updateFilters() {
+  if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+  filterPapers();
+}
 
-  const updateInputField = () => {
-    // A paper link should reveal the card, even if a previous search hid it.
-    clearTimeout(timeoutId);
-    const hashValue = decodeURIComponent(window.location.hash.substring(1));
-    const target = document.getElementById(hashValue);
-    const isPaper = target?.matches(".bibliography > li > .row");
-    const searchTerm = isPaper ? "" : hashValue;
-    document.getElementById("bibsearch").value = searchTerm;
-    filterItems(searchTerm);
-    if (isPaper) target.scrollIntoView();
-  };
-
-  // Sensitive search. Only start searching if there's been no input for 300 ms
-  let timeoutId;
-  document.getElementById("bibsearch").addEventListener("input", function () {
-    clearTimeout(timeoutId); // Clear the previous timeout
-    const searchTerm = this.value.toLowerCase();
-    timeoutId = setTimeout(filterItems(searchTerm), 300);
-  });
-
-  window.addEventListener("hashchange", updateInputField); // Update the filter when the hash changes
-
-  updateInputField(); // Update filter when page loads
+filters.addEventListener("submit", (event) => event.preventDefault());
+filters.addEventListener("input", updateFilters);
+empty.querySelector("button").addEventListener("click", () => {
+  filters.reset();
+  updateFilters();
+  search.focus();
 });
+window.addEventListener("hashchange", readHash);
+filters.hidden = false;
+readHash();

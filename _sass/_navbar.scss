@@ -212,7 +212,7 @@
       box-shadow: 0 0 0 1px var(--theme-border);
     }
     &[data-choice="pine"] { --swatch: #174e45; }
-    &[data-choice="slate"] { --swatch: #234566; }
+    &[data-choice="slate"] { --swatch: #{v.$blue-color}; }
     &[data-choice="dark"] { --swatch: #252a31; }
 
     i { margin-left: auto; font-size: .75rem; visibility: hidden; }

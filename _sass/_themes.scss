@@ -72,11 +72,11 @@
 }
 
 html[data-palette="slate"] {
-  --theme-heading: #234566;
+  --theme-heading: #{v.$blue-color-dark};
   --theme-text: #334155;
   --theme-secondary: #526579;
-  --global-theme-color: #275d87;
-  --global-hover-color: #173b5c;
+  --global-theme-color: #{v.$blue-color};
+  --global-hover-color: #{v.$blue-color-dark};
   --theme-tint: #eff5fa;
   --theme-subtle: #f8fafc;
   --theme-border: #d6e3ed;

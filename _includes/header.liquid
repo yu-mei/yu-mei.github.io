@@ -132,11 +132,13 @@
                 <i class="fa-solid fa-gear" aria-hidden="true"></i>
               </button>
               <div id="theme-menu" role="menu" aria-label="Color theme" hidden>
-                {% assign themes = 'Pine Green,Slate Blue,Dark' | split: ',' %}
+                {% comment %}Keep saved palette keys independent of their display names.{% endcomment %}
+                {% assign themes = 'pine:Green,slate:Blue,dark:Dark' | split: ',' %}
                 {% for theme in themes %}
+                  {% assign option = theme | split: ':' %}
                   <button type="button" role="menuitemradio" tabindex="-1" aria-checked="false"
-                          data-choice="{{ theme | split: ' ' | first | downcase }}">
-                    {{ theme }}
+                          data-choice="{{ option[0] }}">
+                    {{ option[1] }}
                     <i class="fa-solid fa-check" aria-hidden="true"></i>
                   </button>
                 {% endfor %}

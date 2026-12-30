@@ -1,50 +1,19 @@
-{% if site.bib_search %}
+{% if page.bib_search and site.bib_search %}
   <script src="{{ '/assets/js/bibsearch.js' | relative_url | bust_file_cache }}" type="module"></script>
   <form id="publication-filters" role="search" aria-label="Filter publications" hidden>
-    <div class="publication-toolbar">
-      <fieldset class="venue-options">
-        <legend class="sr-only">Publication type</legend>
-        <label>
-          <input class="sr-only" type="radio" name="venue" value="all" checked>
-          <span>All <span data-count="all"></span></span>
-        </label>
-        <label>
-          <input class="sr-only" type="radio" name="venue" value="journal">
-          <span>Journals <span data-count="journal"></span></span>
-        </label>
-        <label>
-          <input class="sr-only" type="radio" name="venue" value="conference">
-          <span>Conferences <span data-count="conference"></span></span>
-        </label>
-      </fieldset>
-      <label class="paper-search">
-        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        <input type="search" id="bibsearch" spellcheck="false" autocomplete="off" class="bibsearch-form-input"
-               aria-label="Search publications" placeholder="Search publications">
-      </label>
+    <div class="filter-row" role="group" aria-label="Publication type">
+      <span class="filter-label">Publication type</span>
+      <button type="button" name="venue" value="journal" aria-pressed="false">Journals</button>
+      <button type="button" name="venue" value="conference" aria-pressed="false">Conferences</button>
     </div>
-    <fieldset class="area-options">
-      <legend class="sr-only">Research area</legend>
-      <label>
-        <input class="sr-only" type="radio" name="area" value="all" checked>
-        <span>All areas</span>
-      </label>
-      <label>
-        <input class="sr-only" type="radio" name="area" value="design">
-        <span>Robot Design &amp; Actuation</span>
-      </label>
-      <label>
-        <input class="sr-only" type="radio" name="area" value="sensing">
-        <span>Multimodal Sensing</span>
-      </label>
-      <label>
-        <input class="sr-only" type="radio" name="area" value="control">
-        <span>Modeling &amp; Control</span>
-      </label>
-    </fieldset>
-    <div class="sr-only" role="status"></div>
-    <div class="publication-empty" hidden>
-      No papers match these filters.
+    <div class="filter-row" role="group" aria-label="Research area">
+      <span class="filter-label">Research area</span>
+      <button type="button" name="area" value="design" aria-pressed="false">Robot Design &amp; Actuation</button>
+      <button type="button" name="area" value="sensing" aria-pressed="false">Multimodal Sensing</button>
+      <button type="button" name="area" value="control" aria-pressed="false">Modeling &amp; Control</button>
+    </div>
+    <div class="filter-summary" hidden>
+      <span role="status"></span>
       <button type="button">Clear filters</button>
     </div>
   </form>

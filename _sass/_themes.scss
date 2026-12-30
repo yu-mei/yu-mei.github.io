@@ -22,9 +22,10 @@
   --theme-hover-bg: #dceee4;
   --theme-target-bg: #dcf2e5;
   --global-hover-text-color: #{v.$white-color};
-  --global-footer-bg-color: var(--global-bg-color);
-  --global-footer-text-color: var(--theme-secondary);
-  --global-footer-link-color: var(--global-theme-color);
+  --global-footer-bg-color: #{v.$green-color-spartan};
+  --global-footer-text-color: white;
+  --global-footer-link-color: white;
+  --bar-accent: #98edbd;
   --global-distill-app-color: #{v.$grey-color};
   --global-divider-color: rgba(0, 0, 0, 0.1);
   --global-card-bg-color: #{v.$white-color};
@@ -84,6 +85,10 @@ html[data-palette="slate"] {
 
 html[data-theme="dark"] {
   color-scheme: dark;
+  --global-footer-bg-color: var(--global-bg-color);
+  --global-footer-text-color: var(--theme-secondary);
+  --global-footer-link-color: var(--global-theme-color);
+  --bar-accent: var(--global-hover-color);
   --global-bg-color: #{v.$grey-color-dark};
   --global-code-bg-color: #{v.$code-bg-color-dark};
   --global-text-color: #{v.$grey-color-light};

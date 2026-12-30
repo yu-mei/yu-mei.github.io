@@ -1,6 +1,8 @@
 ---
 ---
-<div class="row" id="{{ entry.key }}" data-areas="{{ entry.researcharea | escape }}">
+{% comment %}The T-RO submission stays in the journal filter and keeps its Preprint badge.{% endcomment %}
+{% assign venue_type = entry.abbr | downcase | replace: 'preprint', 'journal' %}
+<div class="row" id="{{ entry.key }}" data-type="{{ venue_type | escape }}" data-areas="{{ entry.researcharea | escape }}">
   {% if site.enable_publication_thumbnails %}
     <div class="col col-sm-3 abbr">
       {%- if entry.abbr -%}

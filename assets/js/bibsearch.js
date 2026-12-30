@@ -2,47 +2,45 @@ import { highlightSearchTerm } from "./highlight-search-term.js";
 
 const filters = document.getElementById("publication-filters");
 const search = document.getElementById("bibsearch");
-const groups = document.querySelectorAll("#publication-list [data-venue-group]");
-const empty = filters.querySelector(".publication-empty");
+const summary = filters.querySelector(".filter-summary");
+const years = document.querySelectorAll("#publication-list ol.bibliography");
 const paperSelector = "#publication-list ol.bibliography > li";
 
 function filterPapers() {
   const term = search.value.trim().toLowerCase();
-  const area = filters.elements.area.value;
-  const venue = filters.elements.venue.value;
+  const venue = filters.querySelector('[name="venue"][aria-pressed="true"]')?.value;
+  const area = filters.querySelector('[name="area"][aria-pressed="true"]')?.value;
   const excluded = CSS.highlights && new Set(highlightSearchTerm({ search: term, selector: paperSelector }));
 
-  let total = 0;
   let visible = 0;
-  for (const group of groups) {
-    const type = group.dataset.venueGroup;
-    let count = 0;
-    for (const list of group.querySelectorAll("ol.bibliography")) {
-      let yearCount = 0;
-      for (const paper of list.children) {
-        const areas = paper.querySelector(".row").dataset.areas.split(" ");
-        const matches = excluded ? !excluded.has(paper) : paper.textContent.toLowerCase().includes(term);
-        paper.hidden = !matches || (area !== "all" && !areas.includes(area));
-        if (!paper.hidden) yearCount++;
-      }
-      // Scholar renders each year heading immediately before its list.
-      list.previousElementSibling.hidden = list.hidden = yearCount === 0;
-      count += yearCount;
+  for (const list of years) {
+    let yearCount = 0;
+    for (const paper of list.children) {
+      const { type, areas } = paper.querySelector(".row").dataset;
+      const matches = excluded ? !excluded.has(paper) : paper.textContent.toLowerCase().includes(term);
+      const inVenue = !venue || venue === type;
+      const inArea = !area || areas.split(" ").includes(area);
+      paper.hidden = !(matches && inVenue && inArea);
+      if (!paper.hidden) yearCount++;
     }
-    // Count both venues even when only one is displayed.
-    filters.querySelector(`[data-count="${type}"]`).textContent = count;
-    group.hidden = !count || (venue !== "all" && venue !== type);
-    if (!group.hidden) visible += count;
-    total += count;
+    // Scholar renders each year heading immediately before its list.
+    list.previousElementSibling.hidden = list.hidden = yearCount === 0;
+    visible += yearCount;
   }
-  filters.querySelector('[data-count="all"]').textContent = total;
-  filters.querySelector('[role="status"]').textContent = `${visible} ${visible === 1 ? "paper" : "papers"} shown`;
-  empty.hidden = visible !== 0;
+  summary.hidden = !term && !venue && !area;
+  summary.querySelector('[role="status"]').textContent = visible
+    ? `${visible} ${visible === 1 ? "paper" : "papers"} shown`
+    : "No papers match these filters.";
   window.initializeProgressElement?.();
 }
 
+function resetFilters() {
+  search.value = "";
+  filters.querySelectorAll('[aria-pressed="true"]').forEach((button) => button.setAttribute("aria-pressed", "false"));
+}
+
 function readHash() {
-  filters.reset();
+  resetFilters();
   let hash = location.hash.slice(1);
   try {
     hash = decodeURIComponent(hash);
@@ -62,12 +60,23 @@ function updateFilters() {
 }
 
 filters.addEventListener("submit", (event) => event.preventDefault());
-filters.addEventListener("input", updateFilters);
-empty.querySelector("button").addEventListener("click", () => {
-  filters.reset();
+search.addEventListener("input", updateFilters);
+for (const row of filters.querySelectorAll(".filter-row")) {
+  row.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    // A second click restores all options in this row.
+    const selected = row.querySelector('[aria-pressed="true"]');
+    selected?.setAttribute("aria-pressed", "false");
+    if (selected !== button) button.setAttribute("aria-pressed", "true");
+    updateFilters();
+  });
+}
+summary.querySelector("button").addEventListener("click", () => {
+  resetFilters();
   updateFilters();
   search.focus();
 });
 window.addEventListener("hashchange", readHash);
-filters.hidden = false;
+search.closest("label").hidden = filters.hidden = false;
 readHash();

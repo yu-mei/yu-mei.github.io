@@ -254,10 +254,9 @@
   }
 }
 
-// Green mode uses the same high-contrast masthead on every page.
-html[data-palette="pine"][data-theme="light"] #navbar {
+// Both light palettes share the Spartan green masthead, including without JS.
+html:not([data-theme="dark"]) #navbar {
   --global-text-color: white;
-  --nav-accent: #98edbd;
   background-color: v.$green-color-spartan;
   border-color: v.$green-color-spartan;
 
@@ -275,7 +274,7 @@ html[data-palette="pine"][data-theme="light"] #navbar {
       left: .5rem;
       right: .5rem;
       height: 3px;
-      background: var(--nav-accent);
+      background: var(--bar-accent);
       transform: scaleX(0);
     }
   }
@@ -285,14 +284,31 @@ html[data-palette="pine"][data-theme="light"] #navbar {
   .navbar-brand a:is(:hover, :focus-visible) i::before,
   .nav-item > .nav-link:is(:hover, :focus-visible),
   #light-toggle:is(:hover, :focus-visible, [aria-expanded="true"]) {
-    --global-text-color: var(--nav-accent);
-    color: var(--nav-accent);
+    --global-text-color: var(--bar-accent);
+    color: var(--bar-accent);
   }
-  #light-toggle:is(:hover, [aria-expanded="true"]) { background: rgb(255 255 255 / 10%); }
-  :focus-visible { outline-color: var(--nav-accent); }
+  #light-toggle:is(:hover, [aria-expanded="true"]) { background: #30584f; }
+  :focus-visible { outline-color: var(--bar-accent); }
   #theme-menu, .dropdown-menu {
     --global-text-color: var(--theme-text);
     :focus-visible { outline-color: var(--global-theme-color); }
+  }
+  @media (min-width: 992px) {
+    .nav-item + .nav-item {
+      position: relative;
+      &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        height: .8em;
+        width: 1px;
+        background: #adc6bf;
+        pointer-events: none;
+      }
+    }
+    .nav-item > .nav-link { padding-inline: .67rem; }
   }
   @media (max-width: 991.98px) {
     .nav-item > .nav-link {

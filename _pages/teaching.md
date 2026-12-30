@@ -9,11 +9,19 @@ nav_order: 4.5
 
 <div class="teaching-page" markdown="1">
 
+<section class="academic-panel" markdown="1">
+
 ## Teaching Experience
 
 - **Teaching Assistant**, Michigan State University — ECE 203: Electric Circuits and Systems Laboratory. *Fall 2026.*
 
+</section>
+
 ## Student Mentoring
+
+<div class="academic-grid" markdown="1">
+
+<section class="academic-panel" markdown="1">
 
 ### Undergraduates
 
@@ -25,6 +33,10 @@ nav_order: 4.5
 
 - **Matthew Russell**, Department of Mechanical Engineering, MSU. *September 2021 – December 2022.* Topic: Soft robotic glove.
 
+</section>
+
+<section class="academic-panel" markdown="1">
+
 ### High School Students
 
 - **Alan Gao**, The Harker School. *August 2025.* Topic: Soft robotics. Later at: UCLA.
@@ -35,4 +47,7 @@ nav_order: 4.5
 
 - **Alex Zhang**, Okemos High School. *June 2023 – September 2023.* Topic: Soft sensors. Later at: Columbia University.
 
+</section>
+
+</div>
 </div>

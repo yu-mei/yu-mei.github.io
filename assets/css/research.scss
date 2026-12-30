@@ -147,7 +147,7 @@ body {
 @container (max-width: 410px) {
   .research-tags {
     gap: .25rem;
-    li { font-size: .8125rem; padding-inline: clamp(.125rem, 6cqw - 1rem, .5rem); }
+    li { font-size: clamp(.75rem, 4.1cqw, .8125rem); padding-inline: clamp(.125rem, 6cqw - 1rem, .5rem); }
   }
 }
 
@@ -467,57 +467,10 @@ html[data-theme="dark"] {
       box-shadow: none;
       border-color: color-mix(in srgb, var(--global-theme-color) 22%, var(--theme-border));
     }
-    .title {
-      color: var(--theme-heading);
-      font-size: 1.1875rem;
-      font-weight: 500;
-      line-height: 1.3;
-      margin-bottom: .4rem;
-    }
-    .badge { box-shadow: none; }
-    .badge[data-venue="Journal"] div { color: white; }
-    .badge[data-venue="Conference"] div { color: #09241a; }
-    .preview { box-shadow: 0 1px 4px rgb(0 0 0 / 12%) !important; }
-    .author {
-      a, a:hover { font-weight: 400 !important; }
-      > em { color: var(--theme-heading); font-weight: 600; }
-    }
-    .periodical {
-      --global-text-color: var(--theme-secondary);
-      color: var(--theme-secondary);
-    }
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .4rem;
-      margin-top: .625rem;
-
-      a.btn {
-        display: inline-flex;
-        align-items: center;
-        margin: 0;
-        padding: .35rem .8rem;
-        line-height: 1.4;
-        font-size: .75rem;
-        font-weight: 500;
-        border-color: color-mix(in srgb, var(--global-theme-color) 38%, var(--theme-border));
-        border-radius: 5px;
-        background: var(--global-bg-color);
-        color: var(--global-theme-color);
-        &:hover, &:focus-visible {
-          border-color: var(--global-theme-color);
-          background: var(--theme-hover-bg);
-          color: var(--global-hover-color);
-        }
-      }
-    }
-    div.abstract.hidden:not(.open) { border: 0; }
-    div.abstract.hidden.open { border-color: var(--theme-border); }
   }
 }
 
 html[data-theme="dark"] {
-  a.award-link { color: #ff889b !important; }
   // The transparent MEDC wordmark uses black lettering.
   .sponsors-row img[src*="MEDC_logo"] { background: white; }
 }

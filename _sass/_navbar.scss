@@ -211,7 +211,7 @@
       background: var(--swatch);
       box-shadow: 0 0 0 1px var(--theme-border);
     }
-    &[data-choice="pine"] { --swatch: #174e45; }
+    &[data-choice="pine"] { --swatch: #{v.$green-color-spartan}; }
     &[data-choice="slate"] { --swatch: #{v.$blue-color}; }
     &[data-choice="dark"] { --swatch: #252a31; }
 

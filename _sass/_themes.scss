@@ -10,16 +10,16 @@
   --global-code-bg-color: #{v.$code-bg-color-light};
   --global-text-color: #{v.$black-color};
   --global-text-color-light: #{v.$grey-color};
-  // Pine Green is also the no-script default.
-  --theme-heading: #174e45;
-  --theme-text: #30413f;
-  --theme-secondary: #526961;
-  --global-theme-color: #17665c;
-  --global-hover-color: #103f38;
-  --theme-tint: #edf6f2;
-  --theme-subtle: #f7faf9;
-  --theme-border: #d0e5de;
-  --theme-hover-bg: #e3f0eb;
+  // Spartan Green is also the no-script default.
+  --theme-heading: #{v.$green-color-spartan};
+  --theme-text: #283e36;
+  --theme-secondary: #4c655a;
+  --global-theme-color: #10573e;
+  --global-hover-color: #0b382c;
+  --theme-tint: #e9f4ed;
+  --theme-subtle: #f6faf7;
+  --theme-border: #cbded3;
+  --theme-hover-bg: #dceee4;
   --global-hover-text-color: #{v.$white-color};
   --global-footer-bg-color: var(--global-bg-color);
   --global-footer-text-color: var(--theme-secondary);

@@ -1,0 +1,10 @@
+<ul class="service-list">
+  {% for item in include.items %}
+    <li class="service-row">
+      <div class="service-item-text">{{ item.text | markdownify }}</div>
+      {% if item.years %}
+        <span class="service-years">{{ item.years }}</span>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>

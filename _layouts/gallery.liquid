@@ -9,10 +9,6 @@ layout: default
 {% endif %}
 
 <style type="text/css">
-  .gallery-page .post-header {
-    margin-bottom: 2rem;
-  }
-
   .gallery-eyebrow {
     margin: 0 0 0.6rem;
     font-size: 0.8rem;
@@ -20,16 +16,6 @@ layout: default
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--global-theme-color);
-  }
-
-  .gallery-page .post-title {
-    font-weight: 700;
-    line-height: 1.15;
-  }
-
-  .gallery-page .post-description {
-    margin-top: 0.6rem;
-    color: var(--global-text-color-light);
   }
 
   /* Card grid — 3 columns on desktop, 2 on tablet, 1 on phone */
@@ -222,7 +208,7 @@ layout: default
   }
 </style>
 
-<div class="post gallery-page">
+<div class="post gallery-page academic-page">
   <header class="post-header">
     {% if page.eyebrow != blank %}
       <p class="gallery-eyebrow">{{ page.eyebrow }}</p>

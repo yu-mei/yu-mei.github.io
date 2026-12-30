@@ -93,16 +93,16 @@
 
       .author {
         a {
-          color: var(--global-text-color) !important;
-          font-weight: 100 !important;
+          color: var(--global-theme-color);
           border-bottom: 1px dashed var(--global-theme-color);
 
           &:hover {
-            color: var(--global-text-color) !important;
-            font-weight: 100 !important;
+            color: var(--global-hover-color);
             border-bottom-style: solid;
             text-decoration: none;
           }
+
+          html[data-theme="dark"] & { color: var(--global-text-color); }
         }
 
         > em {
@@ -124,26 +124,22 @@
         > span.more-authors.expanded {
           color: var(--global-text-color);
           border-bottom: none;
-
-          a {
-            color: var(--global-text-color) !important;
-            font-weight: 100 !important;
-          }
         }
       }
 
       .periodical {
         a.periodical-link {
-          color: var(--global-text-color) !important;
+          color: var(--global-theme-color);
           font-weight: 400;
           text-decoration: underline;
           text-underline-offset: 0.1em;
 
           &:hover {
-            color: var(--global-text-color) !important;
+            color: var(--global-hover-color);
           }
 
           em {
+            color: inherit;
             font-style: italic;
             font-weight: 400;
           }

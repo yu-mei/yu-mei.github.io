@@ -168,6 +168,8 @@
   align-items: center;
   justify-content: center;
 
+  html[data-theme="light"] & { color: var(--global-hover-color); }
+
   &:hover, &[aria-expanded="true"] {
     color: var(--global-hover-color);
     background-color: var(--theme-tint);

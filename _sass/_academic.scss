@@ -1,3 +1,16 @@
+// Distinguish links in running text without underlining entire venue cards.
+html[data-theme="light"] {
+  .news table.table, .honors-list, .teaching-page, .service-section > .service-list, .award-line {
+    a:not(.award-link) {
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
+      text-underline-offset: .16em;
+      &:hover { color: var(--global-hover-color); text-decoration-color: currentColor; }
+    }
+  }
+  .gallery-eyebrow, .gallery-card-eyebrow { color: var(--theme-text); }
+}
+
 // The main navigation pages share a faint tint that fades into the page.
 .academic-page {
   --global-text-color: var(--theme-text);
@@ -145,13 +158,13 @@
 }
 
 .reviewer-group {
-  display: grid;
-  grid-template-rows: auto 1fr;
+  grid-column: 1 / -1;
   h3 { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
   .venue-count { color: var(--theme-secondary); font-size: .9rem; font-weight: 500; }
   .service-list {
     display: grid;
-    gap: .4rem;
+    gap: .4rem 1rem;
+    @media (min-width: 768px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   .service-row {
     position: relative;
@@ -168,17 +181,14 @@
   .service-years { font-size: .8rem; }
   .service-item-text { text-wrap: balance; }
   a { color: var(--theme-text); }
+  html[data-theme="light"] & a {
+    color: var(--global-theme-color);
+    font-weight: 500;
+    &:hover { color: var(--global-hover-color); }
+  }
   // Each reviewer row has one venue link. Extend its click target to the date.
   a::after { content: ""; position: absolute; inset: 0; }
   a:hover { color: var(--global-hover-color); }
-}
-
-// An unpaired group (Conferences) occupies the full width of the grid.
-@media (min-width: 768px) {
-  .reviewer-group:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    .service-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem 1rem; }
-  }
 }
 
 @media (max-width: 767.98px) {
@@ -205,7 +215,6 @@
   .badge[data-venue="Conference"] div { color: #09241a; }
   .preview { box-shadow: 0 1px 4px rgb(0 0 0 / 12%) !important; }
   .author {
-    a, a:hover { font-weight: 400 !important; }
     > em { color: var(--theme-heading); font-weight: 600; }
   }
   .periodical {

@@ -10,12 +10,12 @@
   --global-code-bg-color: #{v.$code-bg-color-light};
   --global-text-color: #{v.$black-color};
   --global-text-color-light: #{v.$grey-color};
-  // Spartan Green is also the no-script default.
-  --theme-heading: #{v.$green-color-spartan};
-  --theme-text: #283e36;
-  --theme-secondary: #4c655a;
-  --global-theme-color: #10573e;
-  --global-hover-color: #0b382c;
+  // Both light palettes use black text. Reserve color for links and accents.
+  --theme-text: #{v.$black-color};
+  --theme-heading: var(--theme-text);
+  --theme-secondary: #555;
+  --global-theme-color: #007542;
+  --global-hover-color: #{v.$green-color-spartan};
   --theme-tint: #e9f4ed;
   --theme-subtle: #f6faf7;
   --theme-border: #cbded3;
@@ -72,9 +72,6 @@
 }
 
 html[data-palette="slate"] {
-  --theme-heading: #{v.$blue-color-dark};
-  --theme-text: #334155;
-  --theme-secondary: #526579;
   --global-theme-color: #{v.$blue-color};
   --global-hover-color: #{v.$blue-color-dark};
   --theme-tint: #eff5fa;

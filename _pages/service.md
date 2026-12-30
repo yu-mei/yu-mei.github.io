@@ -8,7 +8,7 @@ nav_order: 5
 service_sections:
   - title: Invited Reviewer
     groups:
-      - title: Robotics & Automation
+      - title: Journals
         items:
           - text: >-
               [IEEE/ASME Transactions on Mechatronics (TMech)](https://www.ieee-asme-mechatronics.info/)
@@ -31,8 +31,6 @@ service_sections:
           - text: >-
               [Frontiers in Robotics and AI](https://www.frontiersin.org/journals/robotics-and-ai)
             years: "2024-Present"
-      - title: Systems & Applied Sciences
-        items:
           - text: >-
               [Nonlinear Dynamics](https://link.springer.com/journal/11071)
             years: "2025-Present"

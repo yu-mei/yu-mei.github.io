@@ -42,8 +42,40 @@
       // Leave space for the fixed navigation and the card's top padding.
       > .row[id] { scroll-margin-top: 6rem; }
       &:has(> .row:target) {
+        position: relative;
         background: var(--theme-target-bg);
-        border-color: var(--theme-target-border);
+        border-color: var(--global-hover-color);
+        box-shadow:
+          0 0 0 1px var(--global-hover-color),
+          inset 5px 0 var(--global-hover-color);
+
+        // Keep the label inside the scroll target and out of bibliography searches.
+        > .row:target { padding-top: 1.25rem; }
+        &::before {
+          content: "Selected paper";
+          position: absolute;
+          top: -1px;
+          left: -1px;
+          padding: .25rem .9rem .25rem 2rem;
+          border-radius: 10px 0 8px 0;
+          background: var(--global-hover-color);
+          color: var(--global-bg-color);
+          font-size: .85rem;
+          font-weight: 600;
+          line-height: 1.4;
+        }
+
+        // Bookmark icon on the selection tab.
+        &::after {
+          content: "";
+          position: absolute;
+          top: .4rem;
+          left: .9rem;
+          width: .6rem;
+          height: .8rem;
+          background: var(--global-bg-color);
+          clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 77%, 0 100%);
+        }
       }
 
       .preview {

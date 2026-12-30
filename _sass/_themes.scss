@@ -21,7 +21,6 @@
   --theme-border: #cbded3;
   --theme-hover-bg: #dceee4;
   --theme-target-bg: #dcf2e5;
-  --theme-target-border: #47936d;
   --global-hover-text-color: #{v.$white-color};
   --global-footer-bg-color: var(--global-bg-color);
   --global-footer-text-color: var(--theme-secondary);
@@ -81,7 +80,6 @@ html[data-palette="slate"] {
   --theme-border: #d6e3ed;
   --theme-hover-bg: #e4eff7;
   --theme-target-bg: #e4f1ff;
-  --theme-target-border: #76a8df;
 }
 
 html[data-theme="dark"] {
@@ -104,7 +102,6 @@ html[data-theme="dark"] {
   --theme-border: var(--global-divider-color);
   --theme-hover-bg: #2a3a48;
   --theme-target-bg: #17334d;
-  --theme-target-border: #629bd0;
   --global-back-to-top-bg-color: rgba(
     #{color.channel(v.$white-color, "red", v.$space: rgb)},
     #{color.channel(v.$white-color, "green", v.$space: rgb)},

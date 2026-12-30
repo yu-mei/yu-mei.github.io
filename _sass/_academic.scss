@@ -99,10 +99,9 @@ html[data-theme="light"] {
   .publications ol.bibliography > li, .projects .project-item {
     background-color: var(--global-bg-color);
     transition: border-color .15s;
-    &:hover { transform: none; border-color: color-mix(in srgb, var(--theme-secondary) 35%, var(--theme-border)); }
+    // Keep hover less specific than the linked publication's highlight.
+    &:where(:hover) { transform: none; border-color: color-mix(in srgb, var(--theme-secondary) 35%, var(--theme-border)); }
   }
-  // Let the existing blue highlight show through on a linked publication.
-  .publications ol.bibliography > li:has(> .row:target) { background-image: none; }
   .projects .project-item {
     margin-inline: 0;
     padding-inline: .4rem;

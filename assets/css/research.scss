@@ -409,14 +409,6 @@ html[data-theme="dark"] {
     position: relative;
     background: var(--rule);
     video { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .demo-speed, i {
-      position: absolute;
-      bottom: 5px;
-      color: white;
-      background: rgb(5 16 25 / 72%);
-      pointer-events: none;
-    }
-    .demo-speed { left: 5px; font-size: 11px; padding: 0 4px; font-weight: 500; border-radius: 2px; }
     button {
       position: absolute;
       inset: 0;
@@ -426,7 +418,12 @@ html[data-theme="dark"] {
       background: transparent;
       &:focus-visible { outline: solid 3px var(--link); outline-offset: -3px; }
       i {
+        position: absolute;
+        bottom: 5px;
         right: 5px;
+        color: white;
+        background: rgb(5 16 25 / 72%);
+        pointer-events: none;
         width: 24px;
         border-radius: 50%;
         line-height: 24px;

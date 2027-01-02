@@ -3,14 +3,13 @@
   <video
     muted loop playsinline controls preload="none"
     poster="{{ path | append: '.jpg' | relative_url }}"
-    aria-label="{{ include.alt }}{% if include.speed %} ({{ include.speed }} speed){% endif %}"
-    src="{{ path | append: '.mp4' | relative_url }}"
+    aria-label="{{ include.alt | escape }}"
+    src="{{ path | append: '.mp4' | relative_url | bust_file_cache }}"
   >
     {% if include.gif %}
-      <img src="{{ include.gif | relative_url }}" alt="{{ include.alt | escape }}" loading="lazy">
+      <img src="{{ include.gif | relative_url | bust_file_cache }}" alt="{{ include.alt | escape }}" loading="lazy">
     {% endif %}
   </video>
-  {% if include.speed %}<span class="demo-speed">{{ include.speed }}</span>{% endif %}
   <button hidden type="button" aria-label="Play video">
     <i aria-hidden="true" class="fa-solid fa-play"></i>
   </button>

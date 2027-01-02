@@ -79,7 +79,8 @@
       </figure>
       <figure>
         <figcaption>Infrastructure Inspection</figcaption>
-        <img src="{{ '/assets/img/research/in-pipe-worm-robot.jpg' | relative_url }}" alt="Worm-inspired robot with a flexible bellows body for inspecting pipes" width="1000" height="879" loading="lazy">
+        {% comment %}Smart Microsystems Lab, https://www.youtube.com/watch?v=Vg1ixHNoPiw, 0:06–0:15. The source shows the gait at half speed.{% endcomment %}
+        {% include research_demo.liquid file="inspection" gif="/assets/video/inspection.gif" speed="0.5×" alt="A 3D-printed worm robot alternately grips and releases the ridges of a corrugated pipe to move forward" %}
       </figure>
       <figure>
         <figcaption>Advanced Manufacturing</figcaption>
